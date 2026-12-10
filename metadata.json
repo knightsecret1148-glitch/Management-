@@ -1,0 +1,6 @@
+{
+  "name": "CollegeHR Pro",
+  "description": "Complete HR Management System PWA for a Senior College (Arts, Science & Commerce) in India with GPS + Selfie Attendance, Leave, India-compliant Payroll, and AI Insights.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
