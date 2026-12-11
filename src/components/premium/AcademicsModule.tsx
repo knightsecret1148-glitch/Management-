@@ -53,11 +53,11 @@ export const AcademicsModule: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl w-fit">
+      <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl w-fit">
         <button
           onClick={() => setTab('timetable')}
           className={`px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 ${
-            tab === 'timetable' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400'
+            tab === 'timetable' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-stone-100 shadow-xs' : 'text-zinc-600 dark:text-zinc-400'
           }`}
         >
           <Calendar className="w-3.5 h-3.5" /> Workload &amp; Timetable
@@ -65,7 +65,7 @@ export const AcademicsModule: React.FC = () => {
         <button
           onClick={() => setTab('appraisal')}
           className={`px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 ${
-            tab === 'appraisal' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400'
+            tab === 'appraisal' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-stone-100 shadow-xs' : 'text-zinc-600 dark:text-zinc-400'
           }`}
         >
           <Award className="w-3.5 h-3.5" /> API / PBAS Appraisal
@@ -80,11 +80,11 @@ export const AcademicsModule: React.FC = () => {
               const slots = timetable.filter((s) => s.employeeId === t.id);
               const dept = departments.find((d) => d.id === t.departmentId);
               return (
-                <div key={t.id} className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
+                <div key={t.id} className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4">
                   <div className="text-xs font-semibold truncate">{t.fullName}</div>
-                  <div className="text-[11px] text-slate-500">{dept?.code}</div>
-                  <div className="mt-2 text-xl font-bold font-mono-nums text-[#0E9F8E]">
-                    {slots.length} <span className="text-xs font-normal text-slate-500">lectures / wk</span>
+                  <div className="text-[11px] text-zinc-500">{dept?.code}</div>
+                  <div className="mt-2 text-xl font-bold font-mono-nums text-zinc-900 dark:text-stone-100">
+                    {slots.length} <span className="text-xs font-normal text-zinc-500">lectures / wk</span>
                   </div>
                 </div>
               );
@@ -92,13 +92,13 @@ export const AcademicsModule: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 overflow-x-auto">
+            <div className="lg:col-span-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 overflow-x-auto">
               <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#0E9F8E]" />
+                <BookOpen className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
                 Department Timetable &amp; Substitute Assignment
               </h3>
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <thead className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-500">
                   <tr>
                     <th className="py-2 pr-3">Lecture &amp; Day</th>
                     <th className="py-2 px-3">Subject / Class</th>
@@ -107,24 +107,24 @@ export const AcademicsModule: React.FC = () => {
                     {isHodOrAdmin && <th className="py-2 pl-2 text-right">Action</th>}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                   {timetable.map((slot) => {
                     const fac = employees.find((e) => e.id === slot.employeeId);
                     return (
                       <tr key={slot.id}>
                         <td className="py-3 pr-3 font-mono-nums">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-semibold text-[#0F2A4A] dark:text-teal-300">
+                            <span className="font-semibold text-zinc-900 dark:text-stone-100">
                               {slot.lectureNo ? `Lec ${slot.lectureNo}` : 'Lec -'}
                             </span>
-                            <span className="text-slate-400">·</span>
+                            <span className="text-zinc-400">·</span>
                             <span className="font-medium">{DAYS[slot.dayOfWeek]}</span>
                           </div>
-                          <div className="text-[11px] text-slate-500">{slot.startTime} - {slot.endTime} · {slot.roomNo}</div>
+                          <div className="text-[11px] text-zinc-500">{slot.startTime} - {slot.endTime} · {slot.roomNo}</div>
                         </td>
                         <td className="py-3 px-3">
                           <div className="font-semibold">{slot.subjectName}</div>
-                          <div className="text-[11px] text-slate-500">{slot.className}</div>
+                          <div className="text-[11px] text-zinc-500">{slot.className}</div>
                         </td>
                         <td className="py-3 px-3">{fac?.fullName}</td>
                         <td className="py-3 px-3">
@@ -135,7 +135,7 @@ export const AcademicsModule: React.FC = () => {
                                 assignSubstitute(slot.id, e.target.value, user.fullName, user.role);
                                 showToast('Substitute faculty assigned.', 'success');
                               }}
-                              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1 text-xs"
+                              className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1 text-xs"
                             >
                               <option value="">None (Regular)</option>
                               {teachingStaff
@@ -198,13 +198,13 @@ export const AcademicsModule: React.FC = () => {
                   setSlotForm({ ...slotForm, subjectName: '' });
                   showToast('Lecture slot added to timetable.', 'success');
                 }}
-                className="lg:col-span-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit text-xs"
+                className="lg:col-span-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3 h-fit text-xs"
               >
                 <h3 className="text-sm font-semibold">Add Timetable Lecture</h3>
                 <select
                   value={slotForm.employeeId}
                   onChange={(e) => setSlotForm({ ...slotForm, employeeId: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2"
+                  className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2"
                 >
                   {teachingStaff.map((t) => (
                     <option key={t.id} value={t.id}>{t.fullName}</option>
@@ -214,7 +214,7 @@ export const AcademicsModule: React.FC = () => {
                   <select
                     value={slotForm.dayOfWeek}
                     onChange={(e) => setSlotForm({ ...slotForm, dayOfWeek: Number(e.target.value) })}
-                    className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2"
+                    className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2"
                   >
                     {DAYS.slice(1).map((d, i) => (
                       <option key={d} value={i + 1}>{d}</option>
@@ -225,19 +225,19 @@ export const AcademicsModule: React.FC = () => {
                     placeholder="Lecture No (e.g. 1)"
                     value={slotForm.lectureNo}
                     onChange={(e) => setSlotForm({ ...slotForm, lectureNo: e.target.value })}
-                    className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums"
+                    className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <input type="time" value={slotForm.startTime} onChange={(e) => setSlotForm({ ...slotForm, startTime: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
-                  <input type="time" value={slotForm.endTime} onChange={(e) => setSlotForm({ ...slotForm, endTime: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+                  <input type="time" value={slotForm.startTime} onChange={(e) => setSlotForm({ ...slotForm, startTime: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
+                  <input type="time" value={slotForm.endTime} onChange={(e) => setSlotForm({ ...slotForm, endTime: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
                 </div>
-                <input required placeholder="Subject Name" value={slotForm.subjectName} onChange={(e) => setSlotForm({ ...slotForm, subjectName: e.target.value })} className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+                <input required placeholder="Subject Name" value={slotForm.subjectName} onChange={(e) => setSlotForm({ ...slotForm, subjectName: e.target.value })} className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
                 <div className="grid grid-cols-2 gap-2">
-                  <input placeholder="Class (e.g. SY B.Com)" value={slotForm.className} onChange={(e) => setSlotForm({ ...slotForm, className: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
-                  <input placeholder="Room No" value={slotForm.roomNo} onChange={(e) => setSlotForm({ ...slotForm, roomNo: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+                  <input placeholder="Class (e.g. SY B.Com)" value={slotForm.className} onChange={(e) => setSlotForm({ ...slotForm, className: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
+                  <input placeholder="Room No" value={slotForm.roomNo} onChange={(e) => setSlotForm({ ...slotForm, roomNo: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
                 </div>
-                <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0E9F8E] text-white font-medium inline-flex items-center justify-center gap-1.5">
+                <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] font-medium inline-flex items-center justify-center gap-1.5 transition-colors">
                   <Plus className="w-4 h-4" /> Add Lecture
                 </button>
               </form>
@@ -248,9 +248,9 @@ export const AcademicsModule: React.FC = () => {
 
       {tab === 'appraisal' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div className="lg:col-span-7 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-4">
             <h3 className="text-sm font-semibold">UGC API / PBAS Annual Performance Reports</h3>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
               {appraisals.map((app) => {
                 const emp = employees.find((e) => e.id === app.employeeId);
                 const totalApi =
@@ -260,14 +260,14 @@ export const AcademicsModule: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <span className="font-semibold text-sm">{emp?.fullName}</span>
-                        <span className="text-slate-500 ml-2">AY {app.academicYear}</span>
+                        <span className="text-zinc-500 ml-2">AY {app.academicYear}</span>
                       </div>
-                      <span className="font-mono-nums font-bold text-[#0E9F8E]">
+                      <span className="font-mono-nums font-bold text-zinc-900 dark:text-stone-100">
                         API Score: {totalApi} · {app.status.replace('_', ' ')}
                       </span>
                     </div>
-                    <p className="text-slate-600 dark:text-slate-300">{app.selfAppraisalSummary}</p>
-                    <div className="text-[11px] text-slate-500 font-mono-nums">
+                    <p className="text-zinc-600 dark:text-zinc-300">{app.selfAppraisalSummary}</p>
+                    <div className="text-[11px] text-zinc-500 font-mono-nums">
                       Category I (Teaching): {app.teachingHoursScore} · Category II (Co-curricular): {app.institutionalDutiesScore} · Category III (Research): {app.researchPublicationsScore}
                     </div>
                     {isHodOrAdmin && app.status === 'self_submitted' && (
@@ -286,7 +286,7 @@ export const AcademicsModule: React.FC = () => {
                           );
                           showToast('PBAS appraisal reviewed & approved.', 'success');
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-[#0F2A4A] text-white text-xs font-medium"
+                        className="px-3 py-1.5 rounded-lg bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium transition-colors"
                       >
                         Approve HOD &amp; Final PBAS
                       </button>
@@ -314,20 +314,20 @@ export const AcademicsModule: React.FC = () => {
               setPbasForm({ ...pbasForm, selfAppraisalSummary: '' });
               showToast('Self-Appraisal PBAS submitted for HOD review.', 'success');
             }}
-            className="lg:col-span-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit text-xs"
+            className="lg:col-span-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3 h-fit text-xs"
           >
             <h3 className="text-sm font-semibold">Submit Self-Appraisal (PBAS 2026-27)</h3>
             <label className="block">
-              <span className="text-slate-600 dark:text-slate-400">Category I: Teaching &amp; Evaluation Score (Max 100)</span>
-              <input type="number" max={100} value={pbasForm.teachingHoursScore} onChange={(e) => setPbasForm({ ...pbasForm, teachingHoursScore: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-600 dark:text-zinc-400">Category I: Teaching &amp; Evaluation Score (Max 100)</span>
+              <input type="number" max={100} value={pbasForm.teachingHoursScore} onChange={(e) => setPbasForm({ ...pbasForm, teachingHoursScore: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <label className="block">
-              <span className="text-slate-600 dark:text-slate-400">Category II: Institutional &amp; Extension Duties (Max 50)</span>
-              <input type="number" max={50} value={pbasForm.institutionalDutiesScore} onChange={(e) => setPbasForm({ ...pbasForm, institutionalDutiesScore: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-600 dark:text-zinc-400">Category II: Institutional &amp; Extension Duties (Max 50)</span>
+              <input type="number" max={50} value={pbasForm.institutionalDutiesScore} onChange={(e) => setPbasForm({ ...pbasForm, institutionalDutiesScore: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <label className="block">
-              <span className="text-slate-600 dark:text-slate-400">Category III: Research &amp; UGC-CARE Publications</span>
-              <input type="number" max={100} value={pbasForm.researchPublicationsScore} onChange={(e) => setPbasForm({ ...pbasForm, researchPublicationsScore: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-600 dark:text-zinc-400">Category III: Research &amp; UGC-CARE Publications</span>
+              <input type="number" max={100} value={pbasForm.researchPublicationsScore} onChange={(e) => setPbasForm({ ...pbasForm, researchPublicationsScore: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <textarea
               required
@@ -335,9 +335,9 @@ export const AcademicsModule: React.FC = () => {
               placeholder="Summarize lectures delivered, university exam duties, and publications..."
               value={pbasForm.selfAppraisalSummary}
               onChange={(e) => setPbasForm({ ...pbasForm, selfAppraisalSummary: e.target.value })}
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2"
+              className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2"
             />
-            <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0E9F8E] text-white font-medium">
+            <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] font-medium transition-colors">
               Submit PBAS Self-Appraisal
             </button>
           </form>

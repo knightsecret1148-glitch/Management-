@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
-import { Bell, CalendarRange, Clock, Database, Download, History, MapPin, Plus, ShieldCheck, Trash2 } from 'lucide-react';
+import { Bell, BellRing, CalendarRange, Clock, Database, Download, History, MapPin, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { useHRStore } from '../../context/HRStoreContext';
 import { useAuth } from '../../hooks/useAuth';
+import {
+  BrowserNotifPermission,
+  getBrowserNotificationPermission,
+  requestBrowserNotificationPermission,
+  triggerBrowserNotification,
+} from '../../lib/notifications';
 import { campusSchema } from '../../lib/validation';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { useToast } from '../common/Toast';
@@ -32,6 +38,9 @@ export const SettingsAuditModule: React.FC = () => {
 
   const [tab, setTab] = useState<'geofence' | 'payroll_rules' | 'leave_policies' | 'audit' | 'backup'>('geofence');
   const [settingsDraft, setSettingsDraft] = useState(settings);
+  const [pushPerm, setPushPerm] = useState<BrowserNotifPermission>(() =>
+    getBrowserNotificationPermission()
+  );
   const [campusForm, setCampusForm] = useState({
     name: '',
     address: '',
@@ -54,7 +63,7 @@ export const SettingsAuditModule: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl overflow-x-auto w-fit max-w-full">
+      <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl overflow-x-auto w-fit max-w-full">
         {[
           { id: 'geofence', label: 'Campus Geo-Fences & Shifts', icon: MapPin },
           { id: 'payroll_rules', label: 'Statutory & Alert Rules', icon: Bell },
@@ -68,7 +77,7 @@ export const SettingsAuditModule: React.FC = () => {
               key={item.id}
               onClick={() => setTab(item.id as typeof tab)}
               className={`px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap ${
-                tab === item.id ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs' : 'text-slate-600 dark:text-slate-400'
+                tab === item.id ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-stone-100 shadow-xs' : 'text-zinc-600 dark:text-zinc-400'
               }`}
             >
               <Icon className="w-3.5 h-3.5" /> {item.label}
@@ -81,19 +90,19 @@ export const SettingsAuditModule: React.FC = () => {
       {tab === 'geofence' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 space-y-4">
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+            <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3">
               <h3 className="text-sm font-semibold">Configured Campus Geo-Fences</h3>
               {campuses.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 p-4 text-xs text-slate-500">
+                <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 p-4 text-xs text-zinc-500">
                   No campus geo-fences configured yet. Add your campus location using the form on the right.
                 </div>
               ) : (
                 campuses.map((c) => (
-                  <div key={c.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 text-xs flex items-start justify-between gap-3">
+                  <div key={c.id} className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-3.5 text-xs flex items-start justify-between gap-3">
                     <div>
                       <div className="font-semibold">{c.name}</div>
-                      <div className="text-slate-500 mt-0.5">{c.address}</div>
-                      <div className="font-mono-nums text-[#0E9F8E] mt-1">
+                      <div className="text-zinc-500 mt-0.5">{c.address}</div>
+                      <div className="font-mono-nums text-zinc-700 dark:text-zinc-300 mt-1">
                         {c.latitude.toFixed(4)}, {c.longitude.toFixed(4)} · Radius: {c.radiusMeters}m · Outside Queue: {c.allowOutsideRequest ? 'Enabled' : 'Blocked'}
                       </div>
                     </div>
@@ -109,21 +118,21 @@ export const SettingsAuditModule: React.FC = () => {
               )}
             </div>
 
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+            <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3">
               <h3 className="text-sm font-semibold flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#0E9F8E]" />
+                <Clock className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
                 Configured College Shifts
               </h3>
               {shifts.map((s) => (
-                <div key={s.id} className="flex items-center justify-between text-xs py-2 border-b last:border-0 border-slate-100 dark:border-slate-800 gap-2">
+                <div key={s.id} className="flex items-center justify-between text-xs py-2 border-b last:border-0 border-zinc-100 dark:border-zinc-800 gap-2">
                   <div>
                     <span className="font-medium">{s.name}</span>
                     {s.isDefault && (
-                      <span className="ml-2 text-[10px] font-semibold text-[#0E9F8E] uppercase">Default</span>
+                      <span className="ml-2 text-[10px] font-semibold text-zinc-900 dark:text-stone-100 uppercase">Default</span>
                     )}
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono-nums text-slate-500">
+                    <span className="font-mono-nums text-zinc-500">
                       {s.startTime} - {s.endTime} (Grace {s.graceMinutes}m)
                     </span>
                     {!s.isDefault && (
@@ -134,7 +143,7 @@ export const SettingsAuditModule: React.FC = () => {
                             updateShift({ ...s, isDefault: true }, user.fullName, user.role);
                             showToast(`${s.name} set as default shift.`, 'success');
                           }}
-                          className="text-[11px] text-[#0E9F8E] hover:underline"
+                          className="text-[11px] text-zinc-900 dark:text-stone-100 font-medium hover:underline"
                         >
                           Set Default
                         </button>
@@ -184,7 +193,7 @@ export const SettingsAuditModule: React.FC = () => {
                 setCampusForm({ ...campusForm, name: '', address: '', latitude: '', longitude: '' });
                 showToast('New campus geo-fence saved.', 'success');
               }}
-              className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit text-xs"
+              className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3 h-fit text-xs"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold">Add Campus Geo-Fence</h3>
@@ -214,23 +223,23 @@ export const SettingsAuditModule: React.FC = () => {
                       { enableHighAccuracy: true, timeout: 10000 }
                     );
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-[#0E9F8E]/10 text-[#0E9F8E] hover:bg-[#0E9F8E]/20 text-[11px] font-medium disabled:opacity-60"
+                  className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-stone-100 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-[11px] font-medium disabled:opacity-60 transition-colors"
                 >
                   {locatingCampusGps ? 'Locating...' : 'Use Current GPS'}
                 </button>
               </div>
-              <input required placeholder="Campus / Block Name" value={campusForm.name} onChange={(e) => setCampusForm({ ...campusForm, name: e.target.value })} className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
-              <input required placeholder="Address" value={campusForm.address} onChange={(e) => setCampusForm({ ...campusForm, address: e.target.value })} className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+              <input required placeholder="Campus / Block Name" value={campusForm.name} onChange={(e) => setCampusForm({ ...campusForm, name: e.target.value })} className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
+              <input required placeholder="Address" value={campusForm.address} onChange={(e) => setCampusForm({ ...campusForm, address: e.target.value })} className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
               <div className="grid grid-cols-2 gap-2">
-                <input required type="number" step="0.000001" placeholder="Latitude" value={campusForm.latitude} onChange={(e) => setCampusForm({ ...campusForm, latitude: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
-                <input required type="number" step="0.000001" placeholder="Longitude" value={campusForm.longitude} onChange={(e) => setCampusForm({ ...campusForm, longitude: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+                <input required type="number" step="0.000001" placeholder="Latitude" value={campusForm.latitude} onChange={(e) => setCampusForm({ ...campusForm, latitude: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
+                <input required type="number" step="0.000001" placeholder="Longitude" value={campusForm.longitude} onChange={(e) => setCampusForm({ ...campusForm, longitude: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
               </div>
-              <input type="number" placeholder="Radius (meters)" value={campusForm.radiusMeters} onChange={(e) => setCampusForm({ ...campusForm, radiusMeters: Number(e.target.value) })} className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <input type="number" placeholder="Radius (meters)" value={campusForm.radiusMeters} onChange={(e) => setCampusForm({ ...campusForm, radiusMeters: Number(e.target.value) })} className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
               <label className="flex items-center gap-2">
                 <input type="checkbox" checked={campusForm.allowOutsideRequest} onChange={(e) => setCampusForm({ ...campusForm, allowOutsideRequest: e.target.checked })} />
                 Allow Outside-Campus Approval Queue
               </label>
-              <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0E9F8E] text-white font-medium inline-flex items-center justify-center gap-1.5">
+              <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] font-medium inline-flex items-center justify-center gap-1.5 transition-colors">
                 <Plus className="w-4 h-4" /> Save Geo-Fence
               </button>
             </form>
@@ -256,35 +265,35 @@ export const SettingsAuditModule: React.FC = () => {
                 setShiftForm({ ...shiftForm, name: '', isDefault: false });
                 showToast('New college shift added.', 'success');
               }}
-              className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit text-xs"
+              className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3 h-fit text-xs"
             >
               <h3 className="text-sm font-semibold">Add Custom Shift</h3>
-              <input required placeholder="Shift Name (e.g. Afternoon Shift)" value={shiftForm.name} onChange={(e) => setShiftForm({ ...shiftForm, name: e.target.value })} className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+              <input required placeholder="Shift Name (e.g. Afternoon Shift)" value={shiftForm.name} onChange={(e) => setShiftForm({ ...shiftForm, name: e.target.value })} className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
               <div className="grid grid-cols-2 gap-2">
                 <label>
-                  <span className="text-slate-500">Start Time</span>
-                  <input type="time" value={shiftForm.startTime} onChange={(e) => setShiftForm({ ...shiftForm, startTime: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+                  <span className="text-zinc-500">Start Time</span>
+                  <input type="time" value={shiftForm.startTime} onChange={(e) => setShiftForm({ ...shiftForm, startTime: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
                 </label>
                 <label>
-                  <span className="text-slate-500">End Time</span>
-                  <input type="time" value={shiftForm.endTime} onChange={(e) => setShiftForm({ ...shiftForm, endTime: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+                  <span className="text-zinc-500">End Time</span>
+                  <input type="time" value={shiftForm.endTime} onChange={(e) => setShiftForm({ ...shiftForm, endTime: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
                 </label>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <label>
-                  <span className="text-slate-500">Grace (min)</span>
-                  <input type="number" value={shiftForm.graceMinutes} onChange={(e) => setShiftForm({ ...shiftForm, graceMinutes: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+                  <span className="text-zinc-500">Grace (min)</span>
+                  <input type="number" value={shiftForm.graceMinutes} onChange={(e) => setShiftForm({ ...shiftForm, graceMinutes: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
                 </label>
                 <label>
-                  <span className="text-slate-500">Half-Day Threshold (min)</span>
-                  <input type="number" value={shiftForm.halfDayMinutes} onChange={(e) => setShiftForm({ ...shiftForm, halfDayMinutes: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+                  <span className="text-zinc-500">Half-Day Threshold (min)</span>
+                  <input type="number" value={shiftForm.halfDayMinutes} onChange={(e) => setShiftForm({ ...shiftForm, halfDayMinutes: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
                 </label>
               </div>
               <label className="flex items-center gap-2">
                 <input type="checkbox" checked={shiftForm.isDefault} onChange={(e) => setShiftForm({ ...shiftForm, isDefault: e.target.checked })} />
                 Set as Default College Shift
               </label>
-              <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0F2A4A] text-white font-medium inline-flex items-center justify-center gap-1.5">
+              <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] font-medium inline-flex items-center justify-center gap-1.5 transition-colors">
                 <Plus className="w-4 h-4" /> Save Shift
               </button>
             </form>
@@ -294,70 +303,132 @@ export const SettingsAuditModule: React.FC = () => {
 
       {/* STATUTORY RATES & NOTIFICATIONS */}
       {tab === 'payroll_rules' && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 max-w-3xl space-y-4 text-xs">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 max-w-3xl space-y-4 text-xs">
           <h3 className="text-base font-semibold">Institution, Statutory Payroll &amp; Alert Configuration</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="sm:col-span-2">
-              <span className="text-slate-500">College Name</span>
-              <input type="text" value={settingsDraft.collegeName} onChange={(e) => setSettingsDraft({ ...settingsDraft, collegeName: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+              <span className="text-zinc-500">College Name</span>
+              <input type="text" value={settingsDraft.collegeName} onChange={(e) => setSettingsDraft({ ...settingsDraft, collegeName: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
             </label>
             <label>
-              <span className="text-slate-500">College Address</span>
-              <input type="text" value={settingsDraft.collegeAddress} onChange={(e) => setSettingsDraft({ ...settingsDraft, collegeAddress: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+              <span className="text-zinc-500">College Address</span>
+              <input type="text" value={settingsDraft.collegeAddress} onChange={(e) => setSettingsDraft({ ...settingsDraft, collegeAddress: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
             </label>
             <label>
-              <span className="text-slate-500">University Affiliation</span>
-              <input type="text" value={settingsDraft.affiliationUniversity} onChange={(e) => setSettingsDraft({ ...settingsDraft, affiliationUniversity: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+              <span className="text-zinc-500">University Affiliation</span>
+              <input type="text" value={settingsDraft.affiliationUniversity} onChange={(e) => setSettingsDraft({ ...settingsDraft, affiliationUniversity: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
             </label>
             <label>
-              <span className="text-slate-500">PF Employee Rate (%)</span>
-              <input type="number" step="0.1" value={settingsDraft.pfEmployeeRate} onChange={(e) => setSettingsDraft({ ...settingsDraft, pfEmployeeRate: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-500">PF Employee Rate (%)</span>
+              <input type="number" step="0.1" value={settingsDraft.pfEmployeeRate} onChange={(e) => setSettingsDraft({ ...settingsDraft, pfEmployeeRate: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <label>
-              <span className="text-slate-500">PF Employer Rate (%)</span>
-              <input type="number" step="0.1" value={settingsDraft.pfEmployerRate} onChange={(e) => setSettingsDraft({ ...settingsDraft, pfEmployerRate: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-500">PF Employer Rate (%)</span>
+              <input type="number" step="0.1" value={settingsDraft.pfEmployerRate} onChange={(e) => setSettingsDraft({ ...settingsDraft, pfEmployerRate: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <label>
-              <span className="text-slate-500">PF Wage Ceiling (INR)</span>
-              <input type="number" value={settingsDraft.pfWageCeiling} onChange={(e) => setSettingsDraft({ ...settingsDraft, pfWageCeiling: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-500">PF Wage Ceiling (INR)</span>
+              <input type="number" value={settingsDraft.pfWageCeiling} onChange={(e) => setSettingsDraft({ ...settingsDraft, pfWageCeiling: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <label>
-              <span className="text-slate-500">ESI Wage Ceiling (INR)</span>
-              <input type="number" value={settingsDraft.esiWageCeiling} onChange={(e) => setSettingsDraft({ ...settingsDraft, esiWageCeiling: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-500">ESI Wage Ceiling (INR)</span>
+              <input type="number" value={settingsDraft.esiWageCeiling} onChange={(e) => setSettingsDraft({ ...settingsDraft, esiWageCeiling: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <label>
-              <span className="text-slate-500">ESI Employee Rate (%)</span>
-              <input type="number" step="0.05" value={settingsDraft.esiEmployeeRate} onChange={(e) => setSettingsDraft({ ...settingsDraft, esiEmployeeRate: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-500">ESI Employee Rate (%)</span>
+              <input type="number" step="0.05" value={settingsDraft.esiEmployeeRate} onChange={(e) => setSettingsDraft({ ...settingsDraft, esiEmployeeRate: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <label>
-              <span className="text-slate-500">ESI Employer Rate (%)</span>
-              <input type="number" step="0.05" value={settingsDraft.esiEmployerRate} onChange={(e) => setSettingsDraft({ ...settingsDraft, esiEmployerRate: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-500">ESI Employer Rate (%)</span>
+              <input type="number" step="0.05" value={settingsDraft.esiEmployerRate} onChange={(e) => setSettingsDraft({ ...settingsDraft, esiEmployerRate: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <label>
-              <span className="text-slate-500">Max GPS Accuracy Allowed (m)</span>
-              <input type="number" value={settingsDraft.maxGpsAccuracyM} onChange={(e) => setSettingsDraft({ ...settingsDraft, maxGpsAccuracyM: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-500">Max GPS Accuracy Allowed (m)</span>
+              <input type="number" value={settingsDraft.maxGpsAccuracyM} onChange={(e) => setSettingsDraft({ ...settingsDraft, maxGpsAccuracyM: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
             <label>
-              <span className="text-slate-500">Default Late Grace (minutes)</span>
-              <input type="number" value={settingsDraft.lateGraceMinutes} onChange={(e) => setSettingsDraft({ ...settingsDraft, lateGraceMinutes: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+              <span className="text-zinc-500">Default Late Grace (minutes)</span>
+              <input type="number" value={settingsDraft.lateGraceMinutes} onChange={(e) => setSettingsDraft({ ...settingsDraft, lateGraceMinutes: Number(e.target.value) })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
             </label>
           </div>
-          <div className="flex flex-wrap gap-5 pt-2">
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={settingsDraft.emailAlertsEnabled} onChange={(e) => setSettingsDraft({ ...settingsDraft, emailAlertsEnabled: e.target.checked })} />
-              Email Alerts (Approvals, Payslip Ready, Late Mark)
-            </label>
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={settingsDraft.pushAlertsEnabled} onChange={(e) => setSettingsDraft({ ...settingsDraft, pushAlertsEnabled: e.target.checked })} />
-              PWA Push Notifications
-            </label>
+          <div className="space-y-3 pt-2">
+            <div className="flex flex-wrap gap-5">
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={settingsDraft.emailAlertsEnabled} onChange={(e) => setSettingsDraft({ ...settingsDraft, emailAlertsEnabled: e.target.checked })} />
+                Email Alert Preferences (Approvals, Payslip Ready, Late Mark)
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={settingsDraft.pushAlertsEnabled} onChange={(e) => setSettingsDraft({ ...settingsDraft, pushAlertsEnabled: e.target.checked })} />
+                PWA Push Notifications
+              </label>
+            </div>
+            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/40 p-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs">
+                <BellRing className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
+                <span>
+                  Device Push Status:{' '}
+                  <strong className={pushPerm === 'granted' ? 'text-emerald-600 dark:text-emerald-400' : pushPerm === 'denied' ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400'}>
+                    {pushPerm === 'granted'
+                      ? 'Enabled'
+                      : pushPerm === 'denied'
+                      ? 'Blocked in Browser Settings'
+                      : pushPerm === 'unsupported'
+                      ? 'Not Supported by Browser'
+                      : 'Permission Not Requested'}
+                  </strong>
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                {pushPerm === 'default' && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const next = await requestBrowserNotificationPermission();
+                      setPushPerm(next);
+                      if (next === 'granted') {
+                        setSettingsDraft((prev) => ({ ...prev, pushAlertsEnabled: true }));
+                        await triggerBrowserNotification({
+                          title: 'edukHR Notifications Enabled',
+                          body: 'Browser push alerts are now active for HR updates.',
+                        });
+                        showToast('Device push notifications enabled.', 'success');
+                      } else {
+                        showToast('Browser notification permission was not granted.', 'error');
+                      }
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium transition-colors"
+                  >
+                    Allow Browser Push Alerts
+                  </button>
+                )}
+                {pushPerm === 'granted' && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const sent = await triggerBrowserNotification({
+                        title: `${settingsDraft.collegeName} · edukHR`,
+                        body: 'Test notification: Approvals, circulars, and payslip alerts are active.',
+                        tag: 'edukhr-test-notif',
+                      });
+                      showToast(
+                        sent ? 'Sent test browser notification.' : 'Could not display browser notification.',
+                        sent ? 'success' : 'error'
+                      );
+                    }}
+                    className="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  >
+                    Send Test Notification
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
           <button
             onClick={() => {
               updateSettings(settingsDraft, user.fullName, user.role);
               showToast('Statutory & alert settings saved.', 'success');
             }}
-            className="px-5 py-2.5 rounded-xl bg-[#0F2A4A] text-white font-medium"
+            className="px-5 py-2.5 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] font-medium transition-colors"
           >
             Save Configuration
           </button>
@@ -366,13 +437,13 @@ export const SettingsAuditModule: React.FC = () => {
 
       {/* LEAVE QUOTAS & CARRY FORWARD */}
       {tab === 'leave_policies' && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 overflow-x-auto space-y-4">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 overflow-x-auto space-y-4">
           <div>
             <h3 className="text-sm font-semibold">Institutional Leave Quotas &amp; Carry-Forward Policy</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Configure annual teaching/non-teaching quotas and carry-forward limits for each leave type.</p>
+            <p className="text-xs text-zinc-500 mt-0.5">Configure annual teaching/non-teaching quotas and carry-forward limits for each leave type.</p>
           </div>
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+            <thead className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-500">
               <tr>
                 <th className="py-2 pr-3">Leave Type</th>
                 <th className="py-2 px-2">Teaching Quota</th>
@@ -382,7 +453,7 @@ export const SettingsAuditModule: React.FC = () => {
                 <th className="py-2 pl-2">Half Day</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
               {leaveTypes.map((lt) => (
                 <tr key={lt.id}>
                   <td className="py-2.5 pr-3 font-medium">
@@ -399,7 +470,7 @@ export const SettingsAuditModule: React.FC = () => {
                           user.role
                         )
                       }
-                      className="w-20 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1 font-mono-nums"
+                      className="w-20 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1 font-mono-nums"
                     />
                   </td>
                   <td className="py-2.5 px-2">
@@ -413,7 +484,7 @@ export const SettingsAuditModule: React.FC = () => {
                           user.role
                         )
                       }
-                      className="w-20 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1 font-mono-nums"
+                      className="w-20 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1 font-mono-nums"
                     />
                   </td>
                   <td className="py-2.5 px-2">
@@ -441,7 +512,7 @@ export const SettingsAuditModule: React.FC = () => {
                           user.role
                         )
                       }
-                      className="w-20 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1 font-mono-nums disabled:opacity-40"
+                      className="w-20 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1 font-mono-nums disabled:opacity-40"
                     />
                   </td>
                   <td className="py-2.5 pl-2">
@@ -466,10 +537,10 @@ export const SettingsAuditModule: React.FC = () => {
 
       {/* AUDIT LOG */}
       {tab === 'audit' && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 overflow-x-auto">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 overflow-x-auto">
           <h3 className="text-sm font-semibold mb-4">Complete Admin &amp; Workflow Audit Log</h3>
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+            <thead className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-500">
               <tr>
                 <th className="py-2 pr-3">Timestamp</th>
                 <th className="py-2 px-3">Actor</th>
@@ -477,13 +548,13 @@ export const SettingsAuditModule: React.FC = () => {
                 <th className="py-2 pl-3">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
               {auditLogs.map((log) => (
                 <tr key={log.id}>
-                  <td className="py-2.5 pr-3 font-mono-nums text-slate-500">{new Date(log.createdAt).toLocaleString('en-IN')}</td>
+                  <td className="py-2.5 pr-3 font-mono-nums text-zinc-500">{new Date(log.createdAt).toLocaleString('en-IN')}</td>
                   <td className="py-2.5 px-3 font-medium">{log.actorName} ({log.actorRole})</td>
-                  <td className="py-2.5 px-3 font-mono-nums text-[#0E9F8E]">{log.action}</td>
-                  <td className="py-2.5 pl-3 text-slate-600 dark:text-slate-300">{log.details}</td>
+                  <td className="py-2.5 px-3 font-mono-nums text-zinc-900 dark:text-stone-100 font-semibold">{log.action}</td>
+                  <td className="py-2.5 pl-3 text-zinc-600 dark:text-zinc-300">{log.details}</td>
                 </tr>
               ))}
             </tbody>
@@ -493,12 +564,12 @@ export const SettingsAuditModule: React.FC = () => {
 
       {/* SCHEDULED BACKUP & DEPLOYMENT */}
       {tab === 'backup' && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 max-w-2xl space-y-4">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 max-w-2xl space-y-4">
           <div className="flex items-center gap-2 text-sm font-semibold">
-            <ShieldCheck className="w-4 h-4 text-[#0E9F8E]" />
+            <ShieldCheck className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
             Automated Database Backup &amp; Supabase Readiness
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             Cron schedule configured at <code className="font-mono-nums">{settings.backupCronSchedule}</code> (Sunday 02:00 IST) via the <code className="font-mono-nums">scheduled-backup</code> Supabase Edge Function. Trigger an instant snapshot export below.
           </p>
           <button
@@ -506,7 +577,7 @@ export const SettingsAuditModule: React.FC = () => {
               exportFullBackupJson();
               showToast('Downloaded full HR JSON database snapshot.', 'success');
             }}
-            className="px-4 py-2.5 rounded-xl bg-[#0E9F8E] text-white text-xs font-medium inline-flex items-center gap-2"
+            className="px-4 py-2.5 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium inline-flex items-center gap-2 transition-colors"
           >
             <Download className="w-4 h-4" /> Export Full HR Backup (JSON)
           </button>

@@ -152,7 +152,7 @@ export const PayrollModule: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl overflow-x-auto w-fit max-w-full">
+      <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl overflow-x-auto w-fit max-w-full">
         {[
           ...(isAdminOrHr
             ? [
@@ -169,8 +169,8 @@ export const PayrollModule: React.FC = () => {
             onClick={() => setTab(item.id as typeof tab)}
             className={`px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
               tab === item.id
-                ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400'
+                ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-stone-100 shadow-xs'
+                : 'text-zinc-600 dark:text-zinc-400'
             }`}
           >
             {item.label}
@@ -181,12 +181,12 @@ export const PayrollModule: React.FC = () => {
       {/* ADMIN MONTHLY PAYROLL RUN */}
       {tab === 'run' && isAdminOrHr && (
         <div className="space-y-5">
-          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(Number(e.target.value))}
-                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs font-medium"
+                className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs font-medium"
               >
                 {MONTHS.map((m, idx) => (
                   <option key={m} value={idx + 1}>{m}</option>
@@ -195,13 +195,13 @@ export const PayrollModule: React.FC = () => {
               <select
                 value={selectedYear}
                 onChange={(e) => setSelectedYear(Number(e.target.value))}
-                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs font-medium"
+                className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs font-medium"
               >
                 <option value={2026}>2026</option>
                 <option value={2027}>2027</option>
               </select>
               {activeRun && (
-                <span className="text-xs font-semibold uppercase tracking-wide text-[#0E9F8E]">
+                <span className="text-xs font-semibold uppercase tracking-wide text-zinc-900 dark:text-stone-100">
                   Status: {activeRun.status}
                 </span>
               )}
@@ -214,7 +214,7 @@ export const PayrollModule: React.FC = () => {
                   runMonthlyPayroll(selectedMonth, selectedYear, arrearsMap, user.fullName, user.role);
                   showToast(`Calculated payroll for ${MONTHS[selectedMonth - 1]} ${selectedYear}.`, 'success');
                 }}
-                className="px-4 py-2 rounded-xl bg-[#0E9F8E] hover:bg-[#0c897a] disabled:opacity-40 text-white text-xs font-medium inline-flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 disabled:opacity-40 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
               >
                 <Play className="w-3.5 h-3.5" />
                 {activeRun ? 'Recalculate Payroll' : 'Run Payroll'}
@@ -223,7 +223,7 @@ export const PayrollModule: React.FC = () => {
               {activeRun && activeRun.status === 'draft' && (
                 <button
                   onClick={() => handleAdvanceStatus('reviewed')}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium"
+                  className="px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800"
                 >
                   Mark Reviewed
                 </button>
@@ -231,7 +231,7 @@ export const PayrollModule: React.FC = () => {
               {activeRun && activeRun.status === 'reviewed' && (
                 <button
                   onClick={() => handleAdvanceStatus('approved')}
-                  className="px-3.5 py-2 rounded-xl bg-[#0F2A4A] text-white text-xs font-medium"
+                  className="px-3.5 py-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium transition-colors"
                 >
                   Approve Run
                 </button>
@@ -239,7 +239,7 @@ export const PayrollModule: React.FC = () => {
               {activeRun && activeRun.status === 'approved' && (
                 <button
                   onClick={() => handleAdvanceStatus('locked')}
-                  className="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-medium inline-flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium inline-flex items-center gap-1.5"
                 >
                   <Lock className="w-3.5 h-3.5" /> Lock Month
                 </button>
@@ -247,7 +247,7 @@ export const PayrollModule: React.FC = () => {
               {activeRun && activeRun.status === 'locked' && (
                 <button
                   onClick={() => handleAdvanceStatus('paid')}
-                  className="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-medium inline-flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium inline-flex items-center gap-1.5"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" /> Mark Paid
                 </button>
@@ -258,21 +258,21 @@ export const PayrollModule: React.FC = () => {
           {activeRun ? (
             <>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
-                  <div className="text-xs text-slate-500">Processed Staff</div>
+                <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4">
+                  <div className="text-xs text-zinc-500">Processed Staff</div>
                   <div className="mt-1 text-xl font-bold font-mono-nums">{activeRun.totalEmployees}</div>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
-                  <div className="text-xs text-slate-500">Total Gross</div>
+                <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4">
+                  <div className="text-xs text-zinc-500">Total Gross</div>
                   <div className="mt-1 text-xl font-bold font-mono-nums">{formatINR(activeRun.totalGross)}</div>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
-                  <div className="text-xs text-slate-500">PF + ESI + PT + TDS</div>
+                <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4">
+                  <div className="text-xs text-zinc-500">PF + ESI + PT + TDS</div>
                   <div className="mt-1 text-xl font-bold font-mono-nums text-rose-600">{formatINR(activeRun.totalDeductions)}</div>
                 </div>
-                <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
-                  <div className="text-xs text-slate-500">Net Bank Payout</div>
-                  <div className="mt-1 text-xl font-bold font-mono-nums text-[#0E9F8E]">{formatINR(activeRun.totalNet)}</div>
+                <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4">
+                  <div className="text-xs text-zinc-500">Net Bank Payout</div>
+                  <div className="mt-1 text-xl font-bold font-mono-nums text-zinc-900 dark:text-stone-100">{formatINR(activeRun.totalNet)}</div>
                 </div>
               </div>
 
@@ -289,33 +289,33 @@ export const PayrollModule: React.FC = () => {
                       year: selectedYear,
                     })
                   }
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium inline-flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-medium inline-flex items-center gap-1.5 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                 >
-                  <Archive className="w-3.5 h-3.5 text-[#0E9F8E]" /> Bulk Payslips (ZIP)
+                  <Archive className="w-3.5 h-3.5 text-zinc-900 dark:text-stone-100" /> Bulk Payslips (ZIP)
                 </button>
                 <button
                   onClick={() => exportSalaryRegisterSheet(activeRunPayslips, employees, departments, selectedMonth, selectedYear)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium inline-flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-medium inline-flex items-center gap-1.5 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                 >
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#0E9F8E]" /> Salary Register (XLSX)
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-zinc-900 dark:text-stone-100" /> Salary Register (XLSX)
                 </button>
                 <button
                   onClick={() => exportBankTransferSheet(activeRunPayslips, employees, selectedMonth, selectedYear)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium inline-flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-medium inline-flex items-center gap-1.5 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                 >
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#0F2A4A] dark:text-sky-400" /> Bank Transfer Sheet (XLSX)
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-zinc-900 dark:text-stone-100" /> Bank Transfer Sheet (XLSX)
                 </button>
                 <button
                   onClick={() => exportStatutorySheet(activeRunPayslips, employees, selectedMonth, selectedYear)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium inline-flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-medium inline-flex items-center gap-1.5 hover:bg-zinc-50 dark:hover:bg-zinc-800"
                 >
                   <FileText className="w-3.5 h-3.5 text-amber-600" /> PF / ESI / PT Register
                 </button>
               </div>
 
-              <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 overflow-x-auto">
+              <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                  <thead className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-500">
                     <tr>
                       <th className="py-2 pr-3">Employee</th>
                       <th className="py-2 px-2 text-right">Paid Days</th>
@@ -328,7 +328,7 @@ export const PayrollModule: React.FC = () => {
                       <th className="py-2 pl-2 text-right">PDF</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                     {activeRunPayslips.map((ps) => {
                       const emp = employees.find((e) => e.id === ps.employeeId)!;
                       const dept = departments.find((d) => d.id === emp?.departmentId)?.name ?? '';
@@ -337,7 +337,7 @@ export const PayrollModule: React.FC = () => {
                         <tr key={ps.id}>
                           <td className="py-2.5 pr-3">
                             <div className="font-semibold">{emp?.fullName}</div>
-                            <div className="text-[11px] text-slate-500 font-mono-nums">{emp?.employeeCode}</div>
+                            <div className="text-[11px] text-zinc-500 font-mono-nums">{emp?.employeeCode}</div>
                           </td>
                           <td className="py-2.5 px-2 text-right font-mono-nums">{ps.paidDays}/{ps.totalDays}</td>
                           <td className="py-2.5 px-2 text-right font-mono-nums">{formatINR(ps.grossEarnings)}</td>
@@ -352,16 +352,16 @@ export const PayrollModule: React.FC = () => {
                               onChange={(e) =>
                                 setArrearsMap((p) => ({ ...p, [ps.employeeId]: Number(e.target.value) || 0 }))
                               }
-                              className="w-20 text-right rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-1.5 py-1 font-mono-nums disabled:opacity-50"
+                              className="w-20 text-right rounded-lg border border-zinc-200 dark:border-zinc-700 bg-transparent px-1.5 py-1 font-mono-nums disabled:opacity-50"
                             />
                           </td>
-                          <td className="py-2.5 px-2 text-right font-mono-nums font-semibold text-[#0E9F8E]">
+                          <td className="py-2.5 px-2 text-right font-mono-nums font-semibold text-zinc-900 dark:text-stone-100">
                             {formatINR(ps.netPay)}
                           </td>
                           <td className="py-2.5 pl-2 text-right">
                             <button
                               onClick={() => downloadPayslipPDF(ps, emp, dept, desig, settings)}
-                              className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                              className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800"
                               title="Download PDF Payslip"
                             >
                               <Download className="w-4 h-4" />
@@ -375,7 +375,7 @@ export const PayrollModule: React.FC = () => {
               </div>
             </>
           ) : (
-            <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center text-sm text-slate-500">
+            <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-10 text-center text-sm text-zinc-500">
               No payroll run generated yet for {MONTHS[selectedMonth - 1]} {selectedYear}. Click <strong>Run Payroll</strong> above to compute salaries from attendance and statutory rules.
             </div>
           )}
@@ -384,13 +384,13 @@ export const PayrollModule: React.FC = () => {
 
       {/* SALARY STRUCTURE BUILDER */}
       {tab === 'structures' && isAdminOrHr && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-5 max-w-3xl">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 space-y-5 max-w-3xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h3 className="text-base font-semibold">Salary Structure Builder</h3>
             <select
               value={editEmpId}
               onChange={(e) => handleSelectStructEmployee(e.target.value)}
-              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+              className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs"
             >
               {employees.map((e) => (
                 <option key={e.id} value={e.id}>{e.fullName} ({e.employeeCode})</option>
@@ -409,23 +409,23 @@ export const PayrollModule: React.FC = () => {
               { key: 'medicalAllowance', label: 'Medical Allowance' },
             ].map((field) => (
               <div key={field.key}>
-                <label className="block font-medium text-slate-600 dark:text-slate-400 mb-1">{field.label}</label>
+                <label className="block font-medium text-zinc-600 dark:text-zinc-400 mb-1">{field.label}</label>
                 <input
                   type="number"
                   value={Number(structDraft[field.key as keyof SalaryStructure] ?? 0)}
                   onChange={(e) =>
                     setStructDraft((p) => ({ ...p, [field.key]: Number(e.target.value) || 0 }))
                   }
-                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums"
+                  className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums"
                 />
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-xs">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-700 dark:text-slate-300">Custom Earnings</span>
+                <span className="font-semibold text-zinc-700 dark:text-zinc-300">Custom Earnings</span>
                 <button
                   type="button"
                   onClick={() =>
@@ -434,7 +434,7 @@ export const PayrollModule: React.FC = () => {
                       customEarnings: [...p.customEarnings, { name: 'Academic Allowance', amount: 1500 }],
                     }))
                   }
-                  className="text-[#0E9F8E] font-medium inline-flex items-center gap-1"
+                  className="text-zinc-900 dark:text-stone-100 font-medium inline-flex items-center gap-1 hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Earning
                 </button>
@@ -450,7 +450,7 @@ export const PayrollModule: React.FC = () => {
                       }))
                     }
                     placeholder="Allowance Name"
-                    className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5"
+                    className="flex-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5"
                   />
                   <input
                     type="number"
@@ -463,7 +463,7 @@ export const PayrollModule: React.FC = () => {
                         ),
                       }))
                     }
-                    className="w-24 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 font-mono-nums"
+                    className="w-24 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 font-mono-nums"
                   />
                   <button
                     type="button"
@@ -483,7 +483,7 @@ export const PayrollModule: React.FC = () => {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-700 dark:text-slate-300">Custom Deductions</span>
+                <span className="font-semibold text-zinc-700 dark:text-zinc-300">Custom Deductions</span>
                 <button
                   type="button"
                   onClick={() =>
@@ -492,7 +492,7 @@ export const PayrollModule: React.FC = () => {
                       customDeductions: [...p.customDeductions, { name: 'Staff Welfare Fund', amount: 250 }],
                     }))
                   }
-                  className="text-[#0E9F8E] font-medium inline-flex items-center gap-1"
+                  className="text-zinc-900 dark:text-stone-100 font-medium inline-flex items-center gap-1 hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Deduction
                 </button>
@@ -508,7 +508,7 @@ export const PayrollModule: React.FC = () => {
                       }))
                     }
                     placeholder="Deduction Name"
-                    className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5"
+                    className="flex-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5"
                   />
                   <input
                     type="number"
@@ -521,7 +521,7 @@ export const PayrollModule: React.FC = () => {
                         ),
                       }))
                     }
-                    className="w-24 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 font-mono-nums"
+                    className="w-24 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 font-mono-nums"
                   />
                   <button
                     type="button"
@@ -568,7 +568,7 @@ export const PayrollModule: React.FC = () => {
             <select
               value={structDraft.taxRegime}
               onChange={(e) => setStructDraft((p) => ({ ...p, taxRegime: e.target.value as 'new' | 'old' }))}
-              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1"
+              className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1"
             >
               <option value="new">New Tax Regime</option>
               <option value="old">Old Tax Regime</option>
@@ -580,7 +580,7 @@ export const PayrollModule: React.FC = () => {
               saveSalaryStructure(structDraft, user.fullName, user.role);
               showToast('Salary structure saved.', 'success');
             }}
-            className="px-5 py-2.5 rounded-xl bg-[#0F2A4A] text-white text-xs font-medium"
+            className="px-5 py-2.5 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium transition-colors"
           >
             Save Salary Structure
           </button>
@@ -590,22 +590,22 @@ export const PayrollModule: React.FC = () => {
       {/* ADVANCES & LOANS */}
       {tab === 'advances' && isAdminOrHr && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+          <div className="lg:col-span-7 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3">
             <h3 className="text-sm font-semibold">Active Salary Advances &amp; Festival Loans</h3>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
               {advances.map((adv) => {
                 const emp = employees.find((e) => e.id === adv.employeeId);
                 return (
                   <div key={adv.id} className="py-3 flex items-center justify-between text-xs">
                     <div>
                       <div className="font-semibold">{emp?.fullName}</div>
-                      <div className="text-slate-500 capitalize">
+                      <div className="text-zinc-500 capitalize">
                         {adv.advanceType.replace('_', ' ')} · EMI {formatINR(adv.emiAmount)}/mo
                       </div>
                     </div>
                     <div className="text-right font-mono-nums">
                       <div className="font-semibold">{formatINR(adv.remainingBalance)} left</div>
-                      <div className="text-[11px] text-slate-500">of {formatINR(adv.principalAmount)}</div>
+                      <div className="text-[11px] text-zinc-500">of {formatINR(adv.principalAmount)}</div>
                     </div>
                   </div>
                 );
@@ -632,13 +632,13 @@ export const PayrollModule: React.FC = () => {
               );
               showToast('Advance / Loan EMI schedule created.', 'success');
             }}
-            className="lg:col-span-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit text-xs"
+            className="lg:col-span-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3 h-fit text-xs"
           >
             <h3 className="text-sm font-semibold">Sanction Advance / Loan</h3>
             <select
               value={advForm.employeeId}
               onChange={(e) => setAdvForm((p) => ({ ...p, employeeId: e.target.value }))}
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2"
+              className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2"
             >
               {employees.map((e) => (
                 <option key={e.id} value={e.id}>{e.fullName}</option>
@@ -647,7 +647,7 @@ export const PayrollModule: React.FC = () => {
             <select
               value={advForm.advanceType}
               onChange={(e) => setAdvForm((p) => ({ ...p, advanceType: e.target.value as typeof advForm.advanceType }))}
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2"
+              className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2"
             >
               <option value="salary_advance">Salary Advance</option>
               <option value="festival_advance">Festival Advance</option>
@@ -658,16 +658,16 @@ export const PayrollModule: React.FC = () => {
               value={advForm.principalAmount}
               onChange={(e) => setAdvForm((p) => ({ ...p, principalAmount: Number(e.target.value) }))}
               placeholder="Principal Amount (INR)"
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums"
+              className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums"
             />
             <input
               type="number"
               value={advForm.emiAmount}
               onChange={(e) => setAdvForm((p) => ({ ...p, emiAmount: Number(e.target.value) }))}
               placeholder="Monthly EMI (INR)"
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums"
+              className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums"
             />
-            <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0E9F8E] text-white font-medium inline-flex items-center justify-center gap-1.5">
+            <button type="submit" className="w-full py-2.5 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] font-medium inline-flex items-center justify-center gap-1.5 transition-colors">
               <Plus className="w-4 h-4" /> Sanction Advance
             </button>
           </form>
@@ -676,9 +676,9 @@ export const PayrollModule: React.FC = () => {
 
       {/* STAFF PAYSLIPS */}
       {tab === 'payslips' && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-100 dark:divide-zinc-800">
           {!currentEmp || myPayslips.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">No payslips available yet.</div>
+            <div className="p-8 text-center text-xs text-zinc-500">No payslips available yet.</div>
           ) : (
             myPayslips.map((ps) => {
               const dept = departments.find((d) => d.id === currentEmp.departmentId)?.name ?? '';
@@ -689,18 +689,18 @@ export const PayrollModule: React.FC = () => {
                     <div className="text-sm font-semibold">
                       {MONTHS[ps.month - 1]} {ps.year} Salary Slip
                     </div>
-                    <div className="text-xs text-slate-500 font-mono-nums mt-1">
+                    <div className="text-xs text-zinc-500 font-mono-nums mt-1">
                       Paid Days: {ps.paidDays}/{ps.totalDays} · Gross: {formatINR(ps.grossEarnings)} · Deductions: {formatINR(ps.totalDeductions)}
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <div className="text-[11px] text-slate-500">Net Credited</div>
-                      <div className="text-base font-bold font-mono-nums text-[#0E9F8E]">{formatINR(ps.netPay)}</div>
+                      <div className="text-[11px] text-zinc-500">Net Credited</div>
+                      <div className="text-base font-bold font-mono-nums text-zinc-900 dark:text-stone-100">{formatINR(ps.netPay)}</div>
                     </div>
                     <button
                       onClick={() => downloadPayslipPDF(ps, currentEmp, dept, desig, settings)}
-                      className="px-4 py-2 rounded-xl bg-[#0F2A4A] text-white text-xs font-medium inline-flex items-center gap-1.5"
+                      className="px-4 py-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" /> PDF Payslip
                     </button>
@@ -714,17 +714,17 @@ export const PayrollModule: React.FC = () => {
 
       {/* FORM 16 SUMMARY */}
       {tab === 'form16' && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 max-w-2xl space-y-4">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 max-w-2xl space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-semibold flex items-center gap-2">
-              <IndianRupee className="w-4 h-4 text-[#0E9F8E]" />
+              <IndianRupee className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
               Form 16 (Part B) Projected Annual Summary — FY 2026-27
             </h3>
             {isAdminOrHr && (
               <select
                 value={editEmpId}
                 onChange={(e) => handleSelectStructEmployee(e.target.value)}
-                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 text-xs"
+                className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-1.5 text-xs"
               >
                 {employees.map((e) => (
                   <option key={e.id} value={e.id}>{e.fullName}</option>
@@ -734,33 +734,33 @@ export const PayrollModule: React.FC = () => {
           </div>
 
           {!form16Emp ? (
-            <div className="py-6 text-center text-xs text-slate-500">No staff profile available for Form 16 preview.</div>
+            <div className="py-6 text-center text-xs text-zinc-500">No staff profile available for Form 16 preview.</div>
           ) : (
             <>
-              <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+              <div className="divide-y divide-zinc-100 dark:divide-zinc-800 text-xs">
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-slate-500">Employee / PAN</span>
+                  <span className="text-zinc-500">Employee / PAN</span>
                   <span className="font-semibold font-mono-nums">{form16Emp.fullName} · {form16Emp.panNumber}</span>
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-slate-500">Projected Gross Salary u/s 17(1)</span>
+                  <span className="text-zinc-500">Projected Gross Salary u/s 17(1)</span>
                   <span className="font-mono-nums font-semibold">{formatINR(Math.round(annualGross))}</span>
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-slate-500">Less: Standard Deduction u/s 16(ia)</span>
+                  <span className="text-zinc-500">Less: Standard Deduction u/s 16(ia)</span>
                   <span className="font-mono-nums">{formatINR(stdDeduction)}</span>
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-slate-500">Less: Professional Tax u/s 16(iii)</span>
+                  <span className="text-zinc-500">Less: Professional Tax u/s 16(iii)</span>
                   <span className="font-mono-nums">{formatINR(Math.round(annualPt))}</span>
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-slate-500">Net Taxable Income</span>
+                  <span className="text-zinc-500">Net Taxable Income</span>
                   <span className="font-mono-nums font-semibold">{formatINR(taxableIncome)}</span>
                 </div>
                 <div className="py-2.5 flex justify-between">
-                  <span className="text-slate-500">Estimated Annual TDS Deducted</span>
-                  <span className="font-mono-nums font-bold text-[#0E9F8E]">{formatINR(Math.round(annualTds))}</span>
+                  <span className="text-zinc-500">Estimated Annual TDS Deducted</span>
+                  <span className="font-mono-nums font-bold text-zinc-900 dark:text-stone-100">{formatINR(Math.round(annualTds))}</span>
                 </div>
               </div>
 
@@ -782,7 +782,7 @@ export const PayrollModule: React.FC = () => {
                     annualTds,
                   });
                 }}
-                className="px-4 py-2 rounded-xl bg-[#0F2A4A] text-white text-xs font-medium inline-flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" /> Download Form 16 (Part B) PDF
               </button>

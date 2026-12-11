@@ -36,20 +36,20 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             role="status"
             className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg text-sm transition-all ${
               toast.kind === 'success'
-                ? 'bg-white dark:bg-slate-900 border-emerald-200 dark:border-emerald-800 text-slate-900 dark:text-slate-100'
+                ? 'bg-white dark:bg-zinc-900 border-emerald-200 dark:border-emerald-800 text-zinc-900 dark:text-zinc-100'
                 : toast.kind === 'error'
-                ? 'bg-white dark:bg-slate-900 border-rose-200 dark:border-rose-800 text-slate-900 dark:text-slate-100'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100'
+                ? 'bg-white dark:bg-zinc-900 border-rose-200 dark:border-rose-800 text-zinc-900 dark:text-zinc-100'
+                : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100'
             }`}
           >
-            {toast.kind === 'success' && <CheckCircle2 className="w-4 h-4 text-[#0E9F8E] shrink-0 mt-0.5" />}
+            {toast.kind === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />}
             {toast.kind === 'error' && <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />}
-            {toast.kind === 'info' && <Info className="w-4 h-4 text-[#0F2A4A] dark:text-sky-400 shrink-0 mt-0.5" />}
+            {toast.kind === 'info' && <Info className="w-4 h-4 text-zinc-900 dark:text-stone-100 shrink-0 mt-0.5" />}
             <span className="flex-1 leading-snug">{toast.message}</span>
             <button
               onClick={() => setToasts((prev) => prev.filter((t) => t.id !== toast.id))}
               aria-label="Dismiss notification"
-              className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
             >
               <X className="w-4 h-4" />
             </button>

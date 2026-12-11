@@ -921,7 +921,7 @@ export const HRStoreProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `CollegeHR_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `edukHR_Backup_${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();

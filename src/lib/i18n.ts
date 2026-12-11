@@ -4,7 +4,7 @@ type Dict = Record<string, string>;
 
 const translations: Record<LanguageCode, Dict> = {
   en: {
-    appName: 'CollegeHR Pro',
+    appName: 'edukHR',
     collegeSubtitle: 'Senior College (Arts, Science & Commerce)',
     dashboard: 'Dashboard',
     attendance: 'Attendance',
@@ -40,7 +40,7 @@ const translations: Record<LanguageCode, Dict> = {
     designations: 'Designations',
   },
   hi: {
-    appName: 'कॉलेजHR प्रो',
+    appName: 'edukHR',
     collegeSubtitle: 'सीनियर कॉलेज (कला, विज्ञान एवं वाणिज्य)',
     dashboard: 'डैशबोर्ड',
     attendance: 'उपस्थिति',
@@ -76,7 +76,7 @@ const translations: Record<LanguageCode, Dict> = {
     designations: 'पदनाम',
   },
   mr: {
-    appName: 'कॉलेजHR प्रो',
+    appName: 'edukHR',
     collegeSubtitle: 'वरिष्ठ महाविद्यालय (कला, विज्ञान व वाणिज्य)',
     dashboard: 'डॅशबोर्ड',
     attendance: 'उपस्थिती',

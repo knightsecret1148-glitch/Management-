@@ -217,21 +217,21 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/70 backdrop-blur-xs sm:p-4">
-      <div className="w-full max-w-lg rounded-t-3xl sm:rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white dark:bg-slate-900 px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-zinc-950/70 backdrop-blur-xs sm:p-4">
+      <div className="w-full max-w-lg rounded-t-3xl sm:rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] overflow-y-auto">
+        <div className="sticky top-0 bg-white dark:bg-zinc-900 px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
           <div>
-            <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h3 className="text-base font-semibold text-zinc-900 dark:text-stone-100">
               {action === 'check_in' ? 'Campus Check-In Verification' : 'Campus Check-Out Verification'}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               {employee.fullName} · {employee.employeeCode}
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
           >
             <X className="w-5 h-5" />
           </button>
@@ -249,15 +249,15 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
 
           {!consentGiven ? (
             <div className="space-y-4">
-              <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2.5">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#0F2A4A] dark:text-teal-300">
-                  <Shield className="w-4 h-4 text-[#0E9F8E]" />
+              <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700 p-4 space-y-2.5">
+                <div className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-stone-100">
+                  <Shield className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
                   <span>Camera &amp; Location Privacy Notice</span>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  To prevent proxy attendance and comply with university muster rules, CollegeHR Pro captures:
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  To prevent proxy attendance and comply with university muster rules, edukHR captures:
                 </p>
-                <ul className="text-xs text-slate-600 dark:text-slate-300 list-disc pl-4 space-y-1">
+                <ul className="text-xs text-zinc-600 dark:text-zinc-300 list-disc pl-4 space-y-1">
                   <li>One front-camera selfie compressed under 150 KB and stored in a private encrypted bucket.</li>
                   <li>One-time GPS coordinates during check-in/out to verify campus geo-fence ({activeCampuses[0]?.radiusMeters ?? 150}m radius).</li>
                   <li>Server timestamp, device metadata, and face-match score for audit compliance.</li>
@@ -265,7 +265,7 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
               </div>
               <button
                 onClick={acceptConsent}
-                className="w-full min-h-[44px] rounded-xl bg-[#0E9F8E] hover:bg-[#0c897a] text-white text-sm font-medium"
+                className="w-full min-h-[44px] rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-sm font-medium transition-colors"
               >
                 Agree &amp; Enable Camera + GPS
               </button>
@@ -273,14 +273,14 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
           ) : (
             <>
               {/* Camera Preview or Captured Watermarked Photo */}
-              <div className="relative rounded-xl overflow-hidden bg-slate-950 aspect-[4/3] flex items-center justify-center">
+              <div className="relative rounded-xl overflow-hidden bg-zinc-950 aspect-[4/3] flex items-center justify-center">
                 {captured ? (
                   <img src={captured.dataUrl} alt="Watermarked Attendance Selfie" className="w-full h-full object-cover" />
                 ) : cameraError ? (
-                  <div className="p-5 text-center text-white space-y-3">
+                  <div className="p-5 text-center text-[#F4F2F0] space-y-3">
                     <HelpCircle className="w-8 h-8 text-amber-400 mx-auto" />
                     <div className="text-sm font-semibold">Camera Permission Blocked</div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-zinc-300 leading-relaxed">
                       1. Tap the lock/camera icon in your browser address bar.<br />
                       2. Set <strong>Camera</strong> permission to <strong>Allow</strong>.<br />
                       3. Tap Retry Camera below.
@@ -288,7 +288,7 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
                     <button
                       type="button"
                       onClick={startCamera}
-                      className="px-3.5 py-2 rounded-xl bg-[#0E9F8E] hover:bg-[#0c897a] text-white text-xs font-medium inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 rounded-xl bg-[#F4F2F0] hover:bg-white text-[#0A0A0C] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
                       <RefreshCw className="w-3.5 h-3.5" /> Retry Camera
                     </button>
@@ -304,10 +304,10 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
               </div>
 
               {/* GPS & Geo-fence Status */}
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-2">
+              <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-3.5 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                    <MapPin className="w-4 h-4 text-[#0E9F8E]" />
+                  <div className="flex items-center gap-2 text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+                    <MapPin className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
                     <span>GPS &amp; Campus Geo-Fence</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -316,7 +316,7 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
                         className={`text-[11px] font-mono-nums ${
                           coords.accuracy > settings.maxGpsAccuracyM
                             ? 'text-amber-600 dark:text-amber-400 font-medium'
-                            : 'text-slate-500'
+                            : 'text-zinc-500'
                         }`}
                       >
                         Accuracy: {coords.accuracy}m
@@ -326,7 +326,7 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
                     <button
                       type="button"
                       onClick={() => fetchLocation(true)}
-                      className="text-[11px] text-[#0E9F8E] hover:underline inline-flex items-center gap-1"
+                      className="text-[11px] font-medium text-zinc-900 dark:text-stone-100 hover:underline inline-flex items-center gap-1"
                     >
                       <RefreshCw className="w-3 h-3" /> Retry GPS
                     </button>
@@ -336,13 +336,13 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
                 {gpsError ? (
                   <div className="text-xs text-rose-600 dark:text-rose-400 space-y-1.5">
                     <p><strong>Location Access Denied:</strong> {gpsError}</p>
-                    <p className="text-slate-500 dark:text-slate-400">
+                    <p className="text-zinc-500 dark:text-zinc-400">
                       Enable Location Services in your device settings and browser site permissions, then tap Retry GPS.
                     </p>
                   </div>
                 ) : coords && geoEval ? (
                   <div className="text-xs space-y-1">
-                    <div className="font-mono-nums text-slate-600 dark:text-slate-300">
+                    <div className="font-mono-nums text-zinc-600 dark:text-zinc-300">
                       {coords.lat.toFixed(5)}, {coords.lng.toFixed(5)}
                       {geoEval.nearestCampus ? ` · ${geoEval.distanceMeters}m from ${geoEval.nearestCampus.name}` : ''}
                     </div>
@@ -369,13 +369,13 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
                     )}
                   </div>
                 ) : (
-                  <div className="text-xs text-slate-500">Acquiring GPS fix (high-accuracy with indoor fallback)...</div>
+                  <div className="text-xs text-zinc-500">Acquiring GPS fix (high-accuracy with indoor fallback)...</div>
                 )}
               </div>
 
               {hasCampusConfigured && geoEval && !geoEval.withinFence && geoEval.allowOutsideRequest && (
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                     Outside-Campus Duty Reason (Required for Approval Queue)
                   </label>
                   <input
@@ -383,7 +383,7 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
                     value={outsideReason}
                     onChange={(e) => setOutsideReason(e.target.value)}
                     placeholder="Enter official duty or visit reason"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9F8E]"
+                    className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-stone-200"
                   />
                 </div>
               )}
@@ -397,10 +397,10 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
 
               {captured && (
                 <div className="space-y-1.5 px-1">
-                  <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+                  <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-300">
                     <span>Compressed: <strong className="font-mono-nums">{captured.sizeKb} KB</strong> (&le; 150 KB)</span>
                     <span>
-                      Face Match: <strong className={`font-mono-nums ${captured.faceMatchScore < 72 ? 'text-rose-600' : 'text-[#0E9F8E]'}`}>
+                      Face Match: <strong className={`font-mono-nums ${captured.faceMatchScore < 72 ? 'text-rose-600' : 'text-emerald-700 dark:text-emerald-400'}`}>
                         {captured.faceMatchScore}% {captured.faceMatchScore < 72 ? '(Suspicious)' : '(Verified)'}
                       </strong>
                     </span>
@@ -419,7 +419,7 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
                     type="button"
                     disabled={!coords || !hasCampusConfigured || Boolean(cameraError) || capturing}
                     onClick={handleCapture}
-                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F2A4A] hover:bg-[#173a64] disabled:opacity-50 text-white text-sm font-medium"
+                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 disabled:opacity-50 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-sm font-medium transition-colors"
                   >
                     <Camera className="w-4 h-4" />
                     {capturing ? 'Compressing & Watermarking...' : 'Capture Watermarked Selfie'}
@@ -429,7 +429,7 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setCaptured(null)}
-                      className="min-h-[44px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5"
+                      className="min-h-[44px] px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 text-sm font-medium text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1.5"
                     >
                       <RefreshCw className="w-4 h-4" />
                       Retake
@@ -438,7 +438,7 @@ export const CameraSelfieModal: React.FC<CameraSelfieModalProps> = ({
                       type="button"
                       disabled={!hasCampusConfigured || (!geoEval?.withinFence && !geoEval?.allowOutsideRequest)}
                       onClick={handleConfirmSubmit}
-                      className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E9F8E] hover:bg-[#0c897a] disabled:opacity-50 text-white text-sm font-medium"
+                      className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 disabled:opacity-50 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-sm font-medium transition-colors"
                     >
                       <Check className="w-4 h-4" />
                       Confirm {action === 'check_in' ? 'Check-In' : 'Check-Out'}

@@ -24,7 +24,7 @@ import {
   Vacancy,
 } from '../types/hr';
 
-export const COLLEGE_LOGO_URL = '/src/assets/images/college_crest_logo_1796836421030.jpg';
+export const COLLEGE_LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-12-11_at_10.27.58_a1e2d9e9.jpeg';
 
 export const INITIAL_SETTINGS: CollegeSettings = {
   collegeName: 'Senior College of Arts, Science & Commerce',

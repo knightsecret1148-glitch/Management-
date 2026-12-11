@@ -83,13 +83,13 @@ export const AIAssistantModule: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#0E9F8E]" />
+            <Sparkles className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
             AI HR Insights Assistant
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-zinc-500 mt-0.5">
             Secured server-side Gemini integration · Natural-language workforce analytics &amp; executive summaries
           </p>
         </div>
@@ -101,7 +101,7 @@ export const AIAssistantModule: React.FC = () => {
               'monthly_report'
             )
           }
-          className="px-4 py-2 rounded-xl bg-[#0F2A4A] text-white text-xs font-medium inline-flex items-center gap-1.5 shrink-0"
+          className="px-4 py-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors"
         >
           <FileText className="w-3.5 h-3.5" />
           Generate Monthly HR Report
@@ -115,7 +115,7 @@ export const AIAssistantModule: React.FC = () => {
             key={q}
             disabled={loading}
             onClick={() => askGemini(q)}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-700 dark:text-slate-300 hover:border-[#0E9F8E]"
+            className="px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-900 dark:hover:border-stone-300 transition-colors"
           >
             {q}
           </button>
@@ -123,9 +123,9 @@ export const AIAssistantModule: React.FC = () => {
       </div>
 
       {/* Conversation Thread */}
-      <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 min-h-[280px]">
+      <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-4 min-h-[280px]">
         {messages.length === 0 ? (
-          <div className="py-12 text-center text-xs text-slate-500">
+          <div className="py-12 text-center text-xs text-zinc-500">
             Ask any HR question about attendance, department punctuality, leaves, or payroll.
           </div>
         ) : (
@@ -134,8 +134,8 @@ export const AIAssistantModule: React.FC = () => {
               key={idx}
               className={`rounded-xl p-4 text-xs leading-relaxed whitespace-pre-wrap ${
                 m.role === 'user'
-                  ? 'bg-[#0F2A4A] text-white ml-8'
-                  : 'bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200 mr-8'
+                  ? 'bg-[#0A0A0C] text-[#F4F2F0] dark:bg-[#F4F2F0] dark:text-[#0A0A0C] ml-8'
+                  : 'bg-zinc-50 dark:bg-zinc-800/60 text-zinc-800 dark:text-zinc-200 mr-8'
               }`}
             >
               {m.text}
@@ -143,8 +143,8 @@ export const AIAssistantModule: React.FC = () => {
           ))
         )}
         {loading && (
-          <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 mr-8 space-y-2">
-            <div className="text-xs text-slate-500">Analyzing college HR records...</div>
+          <div className="rounded-xl bg-zinc-50 dark:bg-zinc-800/60 p-4 mr-8 space-y-2">
+            <div className="text-xs text-zinc-500">Analyzing college HR records...</div>
             <LoadingSkeleton variant="inline" />
           </div>
         )}
@@ -162,12 +162,12 @@ export const AIAssistantModule: React.FC = () => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Ask e.g. 'Which department had the most late marks?'"
-          className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0E9F8E]"
+          className="flex-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-stone-200"
         />
         <button
           type="submit"
           disabled={loading || !query.trim()}
-          className="px-5 py-2.5 rounded-xl bg-[#0E9F8E] disabled:opacity-50 text-white text-xs font-medium inline-flex items-center gap-1.5"
+          className="px-5 py-2.5 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] disabled:opacity-50 text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
         >
           <Send className="w-4 h-4" /> Ask
         </button>

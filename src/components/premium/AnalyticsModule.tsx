@@ -68,7 +68,7 @@ export const AnalyticsModule: React.FC = () => {
         { name: 'Statutory (PF/ESI/PT/TDS)', value: latestRun.totalDeductions },
       ]
     : [];
-  const COLORS = ['#0E9F8E', '#0F2A4A'];
+  const COLORS = ['#0A0A0C', '#71717A'];
 
   // Smart Anomaly Alerts
   const anomalies = [
@@ -113,22 +113,22 @@ export const AnalyticsModule: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Smart Anomaly Alerts */}
-      <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+      <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-sm font-semibold flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 text-rose-600" />
             Smart Anomaly &amp; Anti-Spoofing Alerts ({anomalies.length})
           </h3>
-          <span className="text-xs text-slate-500">Live heuristic monitor</span>
+          <span className="text-xs text-zinc-500">Live heuristic monitor</span>
         </div>
         {anomalies.length === 0 ? (
-          <div className="text-xs text-slate-500 py-4">No attendance or geo-fence anomalies detected.</div>
+          <div className="text-xs text-zinc-500 py-4">No attendance or geo-fence anomalies detected.</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {anomalies.map((an) => (
               <div
                 key={an.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 flex items-start gap-3"
+                className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-3.5 flex items-start gap-3"
               >
                 <AlertTriangle
                   className={`w-4 h-4 shrink-0 mt-0.5 ${
@@ -136,8 +136,8 @@ export const AnalyticsModule: React.FC = () => {
                   }`}
                 />
                 <div className="text-xs">
-                  <div className="font-semibold text-slate-900 dark:text-slate-100">{an.title}</div>
-                  <div className="text-slate-500 mt-0.5">{an.detail}</div>
+                  <div className="font-semibold text-zinc-900 dark:text-zinc-100">{an.title}</div>
+                  <div className="text-zinc-500 mt-0.5">{an.detail}</div>
                 </div>
               </div>
             ))}
@@ -147,42 +147,42 @@ export const AnalyticsModule: React.FC = () => {
 
       {/* Recharts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
           <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-[#0E9F8E]" />
+            <TrendingUp className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
             Weekly Attendance Compliance (%)
           </h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={attendanceTrend}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" />
                 <XAxis dataKey="day" tick={{ fontSize: 11 }} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Line type="monotone" dataKey="present" stroke="#0E9F8E" strokeWidth={2.5} name="On Time %" />
+                <Line type="monotone" dataKey="present" stroke="#0A0A0C" strokeWidth={2.5} name="On Time %" />
                 <Line type="monotone" dataKey="late" stroke="#D97706" strokeWidth={2} name="Late %" />
               </LineChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
           <h3 className="text-sm font-semibold mb-4">Department Headcount vs Late Marks</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={deptComparison}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e4e4e7" />
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="staff" fill="#0F2A4A" radius={[4, 4, 0, 0]} name="Staff" />
-                <Bar dataKey="lateMarks" fill="#0E9F8E" radius={[4, 4, 0, 0]} name="Late Marks" />
+                <Bar dataKey="staff" fill="#0A0A0C" radius={[4, 4, 0, 0]} name="Staff" />
+                <Bar dataKey="lateMarks" fill="#71717A" radius={[4, 4, 0, 0]} name="Late Marks" />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
           <h3 className="text-sm font-semibold mb-4">
             Monthly Payroll Cost Split ({formatINR(latestRun?.totalGross ?? 0)})
           </h3>
@@ -200,26 +200,26 @@ export const AnalyticsModule: React.FC = () => {
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="h-60 flex items-center justify-center text-xs text-slate-500">
+            <div className="h-60 flex items-center justify-center text-xs text-zinc-500">
               No payroll runs generated yet. Run monthly payroll to view cost breakdown.
             </div>
           )}
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-4">
           <h3 className="text-sm font-semibold">Leave Utilization Heatmap &amp; Attrition</h3>
           <div className="grid grid-cols-2 gap-3">
             {leaveHeatmap.map((item) => (
-              <div key={item.code} className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
-                <div className="text-xs text-slate-500">{item.code} Leave Days</div>
-                <div className="mt-1 text-xl font-bold font-mono-nums text-[#0F2A4A] dark:text-teal-300">
+              <div key={item.code} className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-3.5">
+                <div className="text-xs text-zinc-500">{item.code} Leave Days</div>
+                <div className="mt-1 text-xl font-bold font-mono-nums text-zinc-900 dark:text-stone-100">
                   {item.days}
                 </div>
               </div>
             ))}
           </div>
-          <div className="text-xs text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
-            Staff Attrition: <strong className="font-mono-nums text-slate-900 dark:text-slate-100">{attritionRate}%</strong> · Active Headcount: <strong className="font-mono-nums text-slate-900 dark:text-slate-100">{activeHeadcount}</strong>
+          <div className="text-xs text-zinc-500 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+            Staff Attrition: <strong className="font-mono-nums text-zinc-900 dark:text-zinc-100">{attritionRate}%</strong> · Active Headcount: <strong className="font-mono-nums text-zinc-900 dark:text-zinc-100">{activeHeadcount}</strong>
           </div>
         </div>
       </div>

@@ -14,8 +14,8 @@ const STATUS_STYLE: Record<string, string> = {
   half_day: 'bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800',
   absent: 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800',
   on_leave: 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800',
-  holiday: 'bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 border-teal-200 dark:border-teal-800',
-  weekly_off: 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700',
+  holiday: 'bg-zinc-900/10 dark:bg-stone-100/15 text-zinc-900 dark:text-stone-100 border-zinc-300 dark:border-zinc-700',
+  weekly_off: 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700',
 };
 
 export const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
@@ -45,16 +45,16 @@ export const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
   };
 
   return (
-    <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+    <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+        <h3 className="text-sm font-semibold text-zinc-900 dark:text-stone-100">
           Monthly Attendance Calendar
         </h3>
         <div className="flex items-center gap-2">
           <button
             onClick={prevMonth}
             aria-label="Previous month"
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -62,14 +62,14 @@ export const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
           <button
             onClick={nextMonth}
             aria-label="Next month"
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-medium text-slate-500 mb-2">
+      <div className="grid grid-cols-7 gap-1.5 text-center text-[11px] font-medium text-zinc-500 mb-2">
         {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
           <div key={d}>{d}</div>
         ))}
@@ -94,7 +94,7 @@ export const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
               className={`h-12 rounded-lg border p-1.5 flex flex-col justify-between text-left ${
                 status
                   ? STATUS_STYLE[status]
-                  : 'border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                  : 'border-zinc-100 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
               }`}
             >
               <span className="text-[11px] font-mono-nums font-semibold">{day}</span>
@@ -108,14 +108,14 @@ export const AttendanceCalendar: React.FC<AttendanceCalendarProps> = ({
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-3 text-[11px] text-slate-600 dark:text-slate-400">
+      <div className="mt-4 flex flex-wrap gap-3 text-[11px] text-zinc-600 dark:text-zinc-400">
         <span>Present: Green</span>
         <span>·</span>
         <span>Late: Amber</span>
         <span>·</span>
         <span>Half Day: Sky</span>
         <span>·</span>
-        <span>Holiday: Teal</span>
+        <span>Holiday: Charcoal</span>
         <span>·</span>
         <span>Weekly Off: Gray</span>
       </div>

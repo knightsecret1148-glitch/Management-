@@ -334,7 +334,7 @@ export const EmployeesModule: React.FC = () => {
     <div className="space-y-6">
       {/* Sub-navigation Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-xl overflow-x-auto">
           {[
             { id: 'directory', label: 'Staff Directory', icon: Users },
             { id: 'orgchart', label: 'Org Chart', icon: Network },
@@ -349,8 +349,8 @@ export const EmployeesModule: React.FC = () => {
                 onClick={() => setTab(item.id as typeof tab)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors ${
                   tab === item.id
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-stone-100 shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -363,7 +363,7 @@ export const EmployeesModule: React.FC = () => {
         {isAdminOrHr && (
           <button
             onClick={() => setShowAddModal(true)}
-            className="min-h-[40px] px-4 py-2 rounded-xl bg-[#0F2A4A] hover:bg-[#173a64] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="min-h-[40px] px-4 py-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
           >
             <UserPlus className="w-4 h-4" />
             Add Staff Member
@@ -373,22 +373,22 @@ export const EmployeesModule: React.FC = () => {
 
       {/* DIRECTORY TAB */}
       {tab === 'directory' && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[220px]">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by name or employee code..."
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 pl-9 pr-3 py-2 text-xs"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 pl-9 pr-3 py-2 text-xs"
               />
             </div>
             <select
               value={deptFilter}
               onChange={(e) => setDeptFilter(e.target.value)}
-              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+              className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs"
             >
               <option value="all">All Departments</option>
               {departments.map((d) => (
@@ -398,7 +398,7 @@ export const EmployeesModule: React.FC = () => {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+              className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs"
             >
               <option value="all">All Categories</option>
               <option value="teaching">Teaching</option>
@@ -410,7 +410,7 @@ export const EmployeesModule: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+              <thead className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-500">
                 <tr>
                   <th className="py-2.5 pr-3 font-medium">Employee</th>
                   <th className="py-2.5 px-3 font-medium">Department &amp; Role</th>
@@ -419,12 +419,12 @@ export const EmployeesModule: React.FC = () => {
                   <th className="py-2.5 pl-3 text-right font-medium">Locker &amp; Profile</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                 {visibleEmployees.map((emp) => {
                   const dept = departments.find((d) => d.id === emp.departmentId);
                   const desig = designations.find((d) => d.id === emp.designationId);
                   return (
-                    <tr key={emp.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                    <tr key={emp.id} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40">
                       <td className="py-3 pr-3">
                         <div className="flex items-center gap-3">
                           {emp.photoUrl ? (
@@ -435,24 +435,24 @@ export const EmployeesModule: React.FC = () => {
                               referrerPolicy="no-referrer"
                             />
                           ) : (
-                            <div className="w-9 h-9 rounded-xl bg-[#0F2A4A]/10 dark:bg-teal-950 text-[#0F2A4A] dark:text-teal-300 flex items-center justify-center font-semibold shrink-0">
+                            <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-stone-100 flex items-center justify-center font-semibold shrink-0">
                               {emp.fullName.slice(0, 2).toUpperCase()}
                             </div>
                           )}
                           <div>
-                            <div className="font-semibold text-slate-900 dark:text-slate-100">{emp.fullName}</div>
-                            <div className="text-[11px] text-slate-500 font-mono-nums">
+                            <div className="font-semibold text-zinc-900 dark:text-stone-100">{emp.fullName}</div>
+                            <div className="text-[11px] text-zinc-500 font-mono-nums">
                               {emp.employeeCode} · {emp.phone}
                             </div>
                           </div>
                         </div>
                       </td>
                       <td className="py-3 px-3">
-                        <div className="text-slate-800 dark:text-slate-200">{desig?.title}</div>
-                        <div className="text-[11px] text-slate-500">{dept?.name} · {emp.category.replace('_', ' ')}</div>
+                        <div className="text-zinc-800 dark:text-zinc-200">{desig?.title}</div>
+                        <div className="text-[11px] text-zinc-500">{dept?.name} · {emp.category.replace('_', ' ')}</div>
                       </td>
-                      <td className="py-3 px-3 text-slate-700 dark:text-slate-300">{emp.ugcPayScale}</td>
-                      <td className="py-3 px-3 font-mono-nums text-slate-600 dark:text-slate-400">
+                      <td className="py-3 px-3 text-zinc-700 dark:text-zinc-300">{emp.ugcPayScale}</td>
+                      <td className="py-3 px-3 font-mono-nums text-zinc-600 dark:text-zinc-400">
                         <div>{emp.panNumber}</div>
                         <div className="text-[11px]">{emp.aadhaarMasked}</div>
                       </td>
@@ -461,14 +461,14 @@ export const EmployeesModule: React.FC = () => {
                           {isAdminOrHr && (
                             <button
                               onClick={() => setEditingEmployee(emp)}
-                              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center gap-1"
+                              className="px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 inline-flex items-center gap-1"
                             >
                               <Edit3 className="w-3 h-3" /> Edit
                             </button>
                           )}
                           <button
                             onClick={() => setSelectedEmployee(emp)}
-                            className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800"
+                            className="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800"
                           >
                             View ({emp.documents.length} docs)
                           </button>
@@ -495,13 +495,13 @@ export const EmployeesModule: React.FC = () => {
 
       {/* ORG CHART TAB */}
       {tab === 'orgchart' && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-6">
-          <div className="max-w-sm mx-auto rounded-xl bg-[#0F2A4A] text-white p-4 text-center">
-            <div className="text-xs text-teal-200">Head of Institution</div>
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 space-y-6">
+          <div className="max-w-sm mx-auto rounded-xl bg-[#0A0A0C] text-[#F4F2F0] border border-zinc-800/80 p-4 text-center">
+            <div className="text-xs text-zinc-400">Head of Institution</div>
             <div className="text-sm font-semibold mt-0.5">
               {employees.find((e) => e.role === 'super_admin')?.fullName ?? 'Not Assigned'}
             </div>
-            <div className="text-[11px] text-slate-300">Principal · {settings.collegeName}</div>
+            <div className="text-[11px] text-zinc-300">Principal · {settings.collegeName}</div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -511,19 +511,19 @@ export const EmployeesModule: React.FC = () => {
               );
               const members = employees.filter((e) => e.departmentId === dept.id && e.id !== hod?.id);
               return (
-                <div key={dept.id} className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+                <div key={dept.id} className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-3">
                   <div>
-                    <div className="text-[11px] text-[#0E9F8E] font-medium">{dept.stream} · {dept.code}</div>
-                    <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{dept.name}</div>
+                    <div className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">{dept.stream} · {dept.code}</div>
+                    <div className="text-sm font-semibold text-zinc-900 dark:text-stone-100">{dept.name}</div>
                   </div>
                   {hod && (
-                    <div className="text-xs bg-slate-50 dark:bg-slate-800/60 rounded-lg p-2.5">
+                    <div className="text-xs bg-zinc-50 dark:bg-zinc-800/60 rounded-lg p-2.5">
                       <span className="font-semibold">{hod.fullName}</span> · HOD
                     </div>
                   )}
                   <div className="space-y-1.5">
                     {members.map((m) => (
-                      <div key={m.id} className="text-xs text-slate-600 dark:text-slate-400 flex justify-between">
+                      <div key={m.id} className="text-xs text-zinc-600 dark:text-zinc-400 flex justify-between">
                         <span>{m.fullName}</span>
                         <span className="font-mono-nums text-[11px]">{m.employeeCode}</span>
                       </div>
@@ -539,19 +539,19 @@ export const EmployeesModule: React.FC = () => {
       {/* DEPARTMENTS TAB */}
       {tab === 'departments' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+          <div className="lg:col-span-7 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3">
             <h3 className="text-sm font-semibold">Academic &amp; Administrative Departments</h3>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
               {departments.map((d) => {
                 const count = employees.filter((e) => e.departmentId === d.id).length;
                 return (
                   <div key={d.id} className="py-3 flex items-center justify-between text-xs gap-2">
                     <div>
-                      <div className="font-semibold text-slate-900 dark:text-slate-100">{d.name}</div>
-                      <div className="text-slate-500">{d.code} · {d.stream} Stream</div>
+                      <div className="font-semibold text-zinc-900 dark:text-stone-100">{d.name}</div>
+                      <div className="text-zinc-500">{d.code} · {d.stream} Stream</div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono-nums text-slate-600 dark:text-slate-400">
+                      <span className="font-mono-nums text-zinc-600 dark:text-zinc-400">
                         {count} staff
                       </span>
                       {isAdminOrHr && count === 0 && (
@@ -583,7 +583,7 @@ export const EmployeesModule: React.FC = () => {
                 setNewDept({ code: '', name: '', stream: 'Science' });
                 showToast('Department added.', 'success');
               }}
-              className="lg:col-span-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit"
+              className="lg:col-span-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3 h-fit"
             >
               <h3 className="text-sm font-semibold">Add Department</h3>
               <input
@@ -592,7 +592,7 @@ export const EmployeesModule: React.FC = () => {
                 placeholder="Code (e.g. SCI-BIO)"
                 value={newDept.code}
                 onChange={(e) => setNewDept((p) => ({ ...p, code: e.target.value.toUpperCase() }))}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs"
               />
               <input
                 type="text"
@@ -600,12 +600,12 @@ export const EmployeesModule: React.FC = () => {
                 placeholder="Department Name"
                 value={newDept.name}
                 onChange={(e) => setNewDept((p) => ({ ...p, name: e.target.value }))}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs"
               />
               <select
                 value={newDept.stream}
                 onChange={(e) => setNewDept((p) => ({ ...p, stream: e.target.value as typeof newDept.stream }))}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs"
               >
                 <option value="Arts">Arts</option>
                 <option value="Science">Science</option>
@@ -614,7 +614,7 @@ export const EmployeesModule: React.FC = () => {
               </select>
               <button
                 type="submit"
-                className="w-full min-h-[40px] rounded-xl bg-[#0E9F8E] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5"
+                className="w-full min-h-[40px] rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Plus className="w-4 h-4" /> Create Department
               </button>
@@ -626,21 +626,21 @@ export const EmployeesModule: React.FC = () => {
       {/* DESIGNATIONS TAB */}
       {tab === 'designations' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+          <div className="lg:col-span-7 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3">
             <h3 className="text-sm font-semibold">Academic &amp; Administrative Designations</h3>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
               {designations.map((d) => {
                 const count = employees.filter((e) => e.designationId === d.id).length;
                 return (
                   <div key={d.id} className="py-3 flex items-center justify-between text-xs gap-2">
                     <div>
-                      <div className="font-semibold text-slate-900 dark:text-slate-100">{d.title}</div>
-                      <div className="text-slate-500 capitalize">
+                      <div className="font-semibold text-zinc-900 dark:text-stone-100">{d.title}</div>
+                      <div className="text-zinc-500 capitalize">
                         {d.category.replace('_', ' ')} · {d.ugcPayLevel}
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono-nums text-slate-600 dark:text-slate-400">
+                      <span className="font-mono-nums text-zinc-600 dark:text-zinc-400">
                         {count} staff
                       </span>
                       {isAdminOrHr && count === 0 && (
@@ -677,7 +677,7 @@ export const EmployeesModule: React.FC = () => {
                 setNewDesig({ title: '', category: 'teaching', ugcPayLevel: 'Academic Level 10' });
                 showToast('Designation added.', 'success');
               }}
-              className="lg:col-span-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3 h-fit"
+              className="lg:col-span-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-3 h-fit"
             >
               <h3 className="text-sm font-semibold">Add Designation</h3>
               <input
@@ -686,12 +686,12 @@ export const EmployeesModule: React.FC = () => {
                 placeholder="Designation Title (e.g. Lab Attendant / Dean)"
                 value={newDesig.title}
                 onChange={(e) => setNewDesig((p) => ({ ...p, title: e.target.value }))}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs"
               />
               <select
                 value={newDesig.category}
                 onChange={(e) => setNewDesig((p) => ({ ...p, category: e.target.value as StaffCategory }))}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs"
               >
                 <option value="teaching">Teaching</option>
                 <option value="non_teaching">Non-Teaching</option>
@@ -704,11 +704,11 @@ export const EmployeesModule: React.FC = () => {
                 placeholder="UGC / Pay Level (e.g. Academic Level 11)"
                 value={newDesig.ugcPayLevel}
                 onChange={(e) => setNewDesig((p) => ({ ...p, ugcPayLevel: e.target.value }))}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
+                className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-xs"
               />
               <button
                 type="submit"
-                className="w-full min-h-[40px] rounded-xl bg-[#0E9F8E] text-white text-xs font-medium inline-flex items-center justify-center gap-1.5"
+                className="w-full min-h-[40px] rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Plus className="w-4 h-4" /> Create Designation
               </button>
@@ -719,16 +719,16 @@ export const EmployeesModule: React.FC = () => {
 
       {/* BULK IMPORT TAB */}
       {tab === 'import' && (
-        <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 space-y-4">
           <h3 className="text-sm font-semibold">Bulk Import Staff from Excel / CSV</h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-zinc-500">
             Upload an `.xlsx` or `.csv` file with columns: <code className="font-mono-nums">employeeCode, fullName, email, phone, qualification, category</code>.
           </p>
           <input
             type="file"
             accept=".xlsx,.xls,.csv"
             onChange={handleBulkFile}
-            className="block text-xs text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-[#0F2A4A] file:text-white"
+            className="block text-xs text-zinc-600 dark:text-zinc-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-[#0A0A0C] file:text-[#F4F2F0] dark:file:bg-[#F4F2F0] dark:file:text-[#0A0A0C]"
           />
 
           {importPreview.length > 0 && (
@@ -736,13 +736,13 @@ export const EmployeesModule: React.FC = () => {
               <div className="text-xs font-semibold">
                 Validation Preview ({importPreview.filter((p) => p.valid).length} valid / {importPreview.length} rows)
               </div>
-              <div className="max-h-60 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="max-h-60 overflow-y-auto border border-zinc-200 dark:border-zinc-800 rounded-xl divide-y divide-zinc-100 dark:divide-zinc-800">
                 {importPreview.map((item, idx) => (
                   <div key={idx} className="p-2.5 text-xs flex justify-between">
                     <span>
                       {item.row.employeeCode} · {item.row.fullName} · {item.row.email}
                     </span>
-                    <span className={item.valid ? 'text-[#0E9F8E]' : 'text-rose-600'}>
+                    <span className={item.valid ? 'text-emerald-700 dark:text-emerald-400 font-medium' : 'text-rose-600'}>
                       {item.valid ? 'Valid' : item.error}
                     </span>
                   </div>
@@ -750,7 +750,7 @@ export const EmployeesModule: React.FC = () => {
               </div>
               <button
                 onClick={confirmBulkImport}
-                className="px-4 py-2 rounded-xl bg-[#0E9F8E] text-white text-xs font-medium"
+                className="px-4 py-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium transition-colors"
               >
                 Confirm Import
               </button>
@@ -761,12 +761,12 @@ export const EmployeesModule: React.FC = () => {
 
       {/* EMPLOYEE PROFILE & DOCUMENT LOCKER MODAL */}
       {selectedEmployee && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
-          <div className="w-full max-w-2xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 max-h-[90vh] overflow-y-auto space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4">
+          <div className="w-full max-w-2xl rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 max-h-[90vh] overflow-y-auto space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-base font-semibold">{selectedEmployee.fullName}</h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-zinc-500">
                   {selectedEmployee.employeeCode} · {selectedEmployee.qualification} · Joined {selectedEmployee.joiningDate}
                 </p>
               </div>
@@ -780,27 +780,27 @@ export const EmployeesModule: React.FC = () => {
                     <Trash2 className="w-3.5 h-3.5" /> Remove Staff
                   </button>
                 )}
-                <button onClick={() => setSelectedEmployee(null)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+                <button onClick={() => setSelectedEmployee(null)} className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs border-y border-slate-100 dark:border-slate-800 py-4">
-              <div><span className="text-slate-500">Login Email:</span> {selectedEmployee.email}</div>
-              <div><span className="text-slate-500">Login Mobile (OTP):</span> {selectedEmployee.phone}</div>
-              <div><span className="text-slate-500">Portal Access Role:</span> <span className="font-medium capitalize">{selectedEmployee.role.replace('_', ' ')}</span></div>
-              <div><span className="text-slate-500">Assigned Shift:</span> {shifts.find((s) => s.id === selectedEmployee.shiftId)?.name ?? 'General Shift'}</div>
-              <div><span className="text-slate-500">Employment Status:</span> <span className="font-medium capitalize">{selectedEmployee.status.replace('_', ' ')}</span></div>
-              <div><span className="text-slate-500">PAN:</span> <span className="font-mono-nums">{selectedEmployee.panNumber || 'NA'}</span></div>
-              <div><span className="text-slate-500">Aadhaar:</span> <span className="font-mono-nums">{selectedEmployee.aadhaarMasked}</span></div>
-              <div><span className="text-slate-500">Bank:</span> {selectedEmployee.bankName} ({selectedEmployee.bankIfsc})</div>
-              <div><span className="text-slate-500">UAN / ESI:</span> <span className="font-mono-nums">{selectedEmployee.uanNumber || 'NA'} / {selectedEmployee.esiNumber || 'NA'}</span></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs border-y border-zinc-100 dark:border-zinc-800 py-4">
+              <div><span className="text-zinc-500">Login Email:</span> {selectedEmployee.email}</div>
+              <div><span className="text-zinc-500">Login Mobile (OTP):</span> {selectedEmployee.phone}</div>
+              <div><span className="text-zinc-500">Portal Access Role:</span> <span className="font-medium capitalize">{selectedEmployee.role.replace('_', ' ')}</span></div>
+              <div><span className="text-zinc-500">Assigned Shift:</span> {shifts.find((s) => s.id === selectedEmployee.shiftId)?.name ?? 'General Shift'}</div>
+              <div><span className="text-zinc-500">Employment Status:</span> <span className="font-medium capitalize">{selectedEmployee.status.replace('_', ' ')}</span></div>
+              <div><span className="text-zinc-500">PAN:</span> <span className="font-mono-nums">{selectedEmployee.panNumber || 'NA'}</span></div>
+              <div><span className="text-zinc-500">Aadhaar:</span> <span className="font-mono-nums">{selectedEmployee.aadhaarMasked}</span></div>
+              <div><span className="text-zinc-500">Bank:</span> {selectedEmployee.bankName} ({selectedEmployee.bankIfsc})</div>
+              <div><span className="text-zinc-500">UAN / ESI:</span> <span className="font-mono-nums">{selectedEmployee.uanNumber || 'NA'} / {selectedEmployee.esiNumber || 'NA'}</span></div>
             </div>
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <h4 className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
                   Private Document Locker
                 </h4>
                 {isAdminOrHr && (
@@ -808,7 +808,7 @@ export const EmployeesModule: React.FC = () => {
                     <select
                       value={uploadDocType}
                       onChange={(e) => setUploadDocType(e.target.value as EmployeeDocument['docType'])}
-                      className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs"
+                      className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 text-xs"
                     >
                       <option value="Appointment Letter">Appointment Letter</option>
                       <option value="Degree Certificate">Degree Certificate</option>
@@ -816,7 +816,7 @@ export const EmployeesModule: React.FC = () => {
                       <option value="NET/SET/PhD">NET/SET/PhD</option>
                       <option value="Other">Other</option>
                     </select>
-                    <label className="cursor-pointer px-3 py-1.5 rounded-lg bg-[#0F2A4A] text-white text-xs font-medium">
+                    <label className="cursor-pointer px-3 py-1.5 rounded-lg bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium transition-colors">
                       Upload Document
                       <input
                         type="file"
@@ -861,18 +861,18 @@ export const EmployeesModule: React.FC = () => {
               </div>
 
               {selectedEmployee.documents.length === 0 ? (
-                <div className="text-xs text-slate-500 py-4 text-center border border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
+                <div className="text-xs text-zinc-500 py-4 text-center border border-dashed border-zinc-200 dark:border-zinc-700 rounded-xl">
                   No documents uploaded in private locker yet.
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl">
+                <div className="divide-y divide-zinc-100 dark:divide-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-xl">
                   {selectedEmployee.documents.map((doc) => (
                     <div key={doc.id} className="p-3 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2.5">
-                        <FileText className="w-4 h-4 text-[#0E9F8E]" />
+                        <FileText className="w-4 h-4 text-zinc-900 dark:text-stone-100" />
                         <div>
                           <div className="font-medium">{doc.name}</div>
-                          <div className="text-[11px] text-slate-500">{doc.docType} · {doc.sizeKb} KB · {doc.uploadedAt}</div>
+                          <div className="text-[11px] text-zinc-500">{doc.docType} · {doc.sizeKb} KB · {doc.uploadedAt}</div>
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -904,9 +904,9 @@ export const EmployeesModule: React.FC = () => {
                             a.click();
                             URL.revokeObjectURL(url);
                           }}
-                          className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-medium hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 text-[11px] font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 inline-flex items-center gap-1"
                         >
-                          <Download className="w-3 h-3 text-[#0E9F8E]" /> Download
+                          <Download className="w-3 h-3 text-zinc-900 dark:text-stone-100" /> Download
                         </button>
                         {isAdminOrHr && (
                           <button
@@ -936,26 +936,26 @@ export const EmployeesModule: React.FC = () => {
 
       {/* ADD EMPLOYEE MODAL */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4">
           <form
             onSubmit={handleCreateEmployee}
-            className="w-full max-w-2xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 max-h-[90vh] overflow-y-auto space-y-4"
+            className="w-full max-w-2xl rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 max-h-[90vh] overflow-y-auto space-y-4"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-semibold">Add New College Staff</h3>
               <button type="button" onClick={() => setShowAddModal(false)}><X className="w-4 h-4" /></button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <input required placeholder="Employee Code (e.g. EMP-002)" value={form.employeeCode} onChange={(e) => setForm({ ...form, employeeCode: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
-              <input required placeholder="Full Name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
-              <input required type="email" placeholder="Institutional Email (Login ID)" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
-              <input required placeholder="10-Digit Mobile (98... for Phone OTP)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
-              <input placeholder="PAN (ABCDE1234F)" value={form.panNumber} onChange={(e) => setForm({ ...form, panNumber: e.target.value.toUpperCase() })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
-              <input placeholder="Qualification (e.g. Ph.D., NET)" value={form.qualification} onChange={(e) => setForm({ ...form, qualification: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
-              <select value={form.departmentId} onChange={(e) => setForm({ ...form, departmentId: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2">
+              <input required placeholder="Employee Code (e.g. EMP-002)" value={form.employeeCode} onChange={(e) => setForm({ ...form, employeeCode: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
+              <input required placeholder="Full Name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
+              <input required type="email" placeholder="Institutional Email (Login ID)" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
+              <input required placeholder="10-Digit Mobile (98... for Phone OTP)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
+              <input placeholder="PAN (ABCDE1234F)" value={form.panNumber} onChange={(e) => setForm({ ...form, panNumber: e.target.value.toUpperCase() })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
+              <input placeholder="Qualification (e.g. Ph.D., NET)" value={form.qualification} onChange={(e) => setForm({ ...form, qualification: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
+              <select value={form.departmentId} onChange={(e) => setForm({ ...form, departmentId: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2">
                 {departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
-              <select value={form.designationId} onChange={(e) => setForm({ ...form, designationId: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2">
+              <select value={form.designationId} onChange={(e) => setForm({ ...form, designationId: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2">
                 {designations.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
               </select>
               <select
@@ -973,29 +973,29 @@ export const EmployeesModule: React.FC = () => {
                         : prev.role,
                   }));
                 }}
-                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2"
+                className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2"
               >
                 <option value="teaching">Teaching</option>
                 <option value="non_teaching">Non-Teaching</option>
                 <option value="visiting">Visiting</option>
                 <option value="contractual">Contractual</option>
               </select>
-              <select value={form.shiftId} onChange={(e) => setForm({ ...form, shiftId: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2">
+              <select value={form.shiftId} onChange={(e) => setForm({ ...form, shiftId: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2">
                 {shifts.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.startTime}-{s.endTime})</option>)}
               </select>
-              <input placeholder="UGC Pay Scale" value={form.ugcPayScale} onChange={(e) => setForm({ ...form, ugcPayScale: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+              <input placeholder="UGC Pay Scale" value={form.ugcPayScale} onChange={(e) => setForm({ ...form, ugcPayScale: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
             </div>
 
-            <div className="rounded-xl border border-teal-200 dark:border-teal-900 bg-teal-50/60 dark:bg-teal-950/30 p-3.5 space-y-2.5 text-xs">
-              <div className="flex items-center gap-1.5 font-semibold text-[#0F2A4A] dark:text-teal-300">
-                <KeyRound className="w-3.5 h-3.5 text-[#0E9F8E]" />
+            <div className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/60 p-3.5 space-y-2.5 text-xs">
+              <div className="flex items-center gap-1.5 font-semibold text-zinc-900 dark:text-stone-100">
+                <KeyRound className="w-3.5 h-3.5 text-zinc-900 dark:text-stone-100" />
                 Portal Login Access Setup
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <select
                   value={form.role}
                   onChange={(e) => setForm({ ...form, role: e.target.value as UserRole })}
-                  className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2"
+                  className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2"
                 >
                   <option value="teaching_staff">Portal Role: Teaching Staff (Self-Service)</option>
                   <option value="non_teaching_staff">Portal Role: Non-Teaching Staff (Self-Service)</option>
@@ -1013,10 +1013,10 @@ export const EmployeesModule: React.FC = () => {
                   }
                   value={form.initialPassword}
                   onChange={(e) => setForm({ ...form, initialPassword: e.target.value })}
-                  className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2"
+                  className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2"
                 />
               </div>
-              <p className="text-[11px] text-slate-600 dark:text-slate-400">
+              <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
                 {isSupabaseMode
                   ? 'Creates their Supabase Auth user automatically (or sends an invite link if password is blank). They can also sign in with Phone OTP.'
                   : 'Once saved, this staff member can sign out and log in with this Email + Temporary Password.'}
@@ -1024,11 +1024,11 @@ export const EmployeesModule: React.FC = () => {
             </div>
 
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowAddModal(false)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">Cancel</button>
+              <button type="button" onClick={() => setShowAddModal(false)} className="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs">Cancel</button>
               <button
                 type="submit"
                 disabled={savingStaff}
-                className="px-4 py-2 rounded-xl bg-[#0E9F8E] text-white text-xs font-medium disabled:opacity-60"
+                className="px-4 py-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium disabled:opacity-60 transition-colors"
               >
                 {savingStaff ? 'Provisioning Login...' : 'Save & Provision Login'}
               </button>
@@ -1039,7 +1039,7 @@ export const EmployeesModule: React.FC = () => {
 
       {/* EDIT EMPLOYEE MODAL */}
       {editingEmployee && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -1047,7 +1047,7 @@ export const EmployeesModule: React.FC = () => {
               setEditingEmployee(null);
               showToast(`Updated ${editingEmployee.fullName}.`, 'success');
             }}
-            className="w-full max-w-2xl rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 max-h-[90vh] overflow-y-auto space-y-4"
+            className="w-full max-w-2xl rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 max-h-[90vh] overflow-y-auto space-y-4"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-semibold">Edit Staff Profile — {editingEmployee.employeeCode}</h3>
@@ -1055,34 +1055,34 @@ export const EmployeesModule: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <label>
-                <span className="text-slate-500">Full Name</span>
-                <input required value={editingEmployee.fullName} onChange={(e) => setEditingEmployee({ ...editingEmployee, fullName: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+                <span className="text-zinc-500">Full Name</span>
+                <input required value={editingEmployee.fullName} onChange={(e) => setEditingEmployee({ ...editingEmployee, fullName: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
               </label>
               <label>
-                <span className="text-slate-500">Phone</span>
-                <input required value={editingEmployee.phone} onChange={(e) => setEditingEmployee({ ...editingEmployee, phone: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+                <span className="text-zinc-500">Phone</span>
+                <input required value={editingEmployee.phone} onChange={(e) => setEditingEmployee({ ...editingEmployee, phone: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
               </label>
               <label>
-                <span className="text-slate-500">Department</span>
-                <select value={editingEmployee.departmentId} onChange={(e) => setEditingEmployee({ ...editingEmployee, departmentId: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2">
+                <span className="text-zinc-500">Department</span>
+                <select value={editingEmployee.departmentId} onChange={(e) => setEditingEmployee({ ...editingEmployee, departmentId: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2">
                   {departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
                 </select>
               </label>
               <label>
-                <span className="text-slate-500">Designation</span>
-                <select value={editingEmployee.designationId} onChange={(e) => setEditingEmployee({ ...editingEmployee, designationId: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2">
+                <span className="text-zinc-500">Designation</span>
+                <select value={editingEmployee.designationId} onChange={(e) => setEditingEmployee({ ...editingEmployee, designationId: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2">
                   {designations.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
                 </select>
               </label>
               <label>
-                <span className="text-slate-500">Assigned Shift</span>
-                <select value={editingEmployee.shiftId} onChange={(e) => setEditingEmployee({ ...editingEmployee, shiftId: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2">
+                <span className="text-zinc-500">Assigned Shift</span>
+                <select value={editingEmployee.shiftId} onChange={(e) => setEditingEmployee({ ...editingEmployee, shiftId: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2">
                   {shifts.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.startTime}-{s.endTime})</option>)}
                 </select>
               </label>
               <label>
-                <span className="text-slate-500">Employment Status</span>
-                <select value={editingEmployee.status} onChange={(e) => setEditingEmployee({ ...editingEmployee, status: e.target.value as EmployeeStatus })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2">
+                <span className="text-zinc-500">Employment Status</span>
+                <select value={editingEmployee.status} onChange={(e) => setEditingEmployee({ ...editingEmployee, status: e.target.value as EmployeeStatus })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2">
                   <option value="active">Active</option>
                   <option value="probation">Probation</option>
                   <option value="on_leave">On Leave</option>
@@ -1092,8 +1092,8 @@ export const EmployeesModule: React.FC = () => {
                 </select>
               </label>
               <label>
-                <span className="text-slate-500">Portal Access Role</span>
-                <select value={editingEmployee.role} onChange={(e) => setEditingEmployee({ ...editingEmployee, role: e.target.value as UserRole })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2">
+                <span className="text-zinc-500">Portal Access Role</span>
+                <select value={editingEmployee.role} onChange={(e) => setEditingEmployee({ ...editingEmployee, role: e.target.value as UserRole })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2">
                   <option value="teaching_staff">Teaching Staff</option>
                   <option value="non_teaching_staff">Non-Teaching Staff</option>
                   <option value="hod">HOD</option>
@@ -1102,32 +1102,32 @@ export const EmployeesModule: React.FC = () => {
                 </select>
               </label>
               <label>
-                <span className="text-slate-500">UGC Pay Scale</span>
-                <input value={editingEmployee.ugcPayScale} onChange={(e) => setEditingEmployee({ ...editingEmployee, ugcPayScale: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+                <span className="text-zinc-500">UGC Pay Scale</span>
+                <input value={editingEmployee.ugcPayScale} onChange={(e) => setEditingEmployee({ ...editingEmployee, ugcPayScale: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
               </label>
               <label>
-                <span className="text-slate-500">Bank Name</span>
-                <input value={editingEmployee.bankName} onChange={(e) => setEditingEmployee({ ...editingEmployee, bankName: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+                <span className="text-zinc-500">Bank Name</span>
+                <input value={editingEmployee.bankName} onChange={(e) => setEditingEmployee({ ...editingEmployee, bankName: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2" />
               </label>
               <label>
-                <span className="text-slate-500">Account No. / IFSC</span>
+                <span className="text-zinc-500">Account No. / IFSC</span>
                 <div className="mt-1 grid grid-cols-2 gap-2">
-                  <input value={editingEmployee.bankAccountNumber} onChange={(e) => setEditingEmployee({ ...editingEmployee, bankAccountNumber: e.target.value })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 font-mono-nums" />
-                  <input value={editingEmployee.bankIfsc} onChange={(e) => setEditingEmployee({ ...editingEmployee, bankIfsc: e.target.value.toUpperCase() })} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 font-mono-nums" />
+                  <input value={editingEmployee.bankAccountNumber} onChange={(e) => setEditingEmployee({ ...editingEmployee, bankAccountNumber: e.target.value })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-2 font-mono-nums" />
+                  <input value={editingEmployee.bankIfsc} onChange={(e) => setEditingEmployee({ ...editingEmployee, bankIfsc: e.target.value.toUpperCase() })} className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-2 font-mono-nums" />
                 </div>
               </label>
               <label>
-                <span className="text-slate-500">UAN Number</span>
-                <input value={editingEmployee.uanNumber ?? ''} onChange={(e) => setEditingEmployee({ ...editingEmployee, uanNumber: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+                <span className="text-zinc-500">UAN Number</span>
+                <input value={editingEmployee.uanNumber ?? ''} onChange={(e) => setEditingEmployee({ ...editingEmployee, uanNumber: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
               </label>
               <label>
-                <span className="text-slate-500">ESI Number</span>
-                <input value={editingEmployee.esiNumber ?? ''} onChange={(e) => setEditingEmployee({ ...editingEmployee, esiNumber: e.target.value })} className="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-mono-nums" />
+                <span className="text-zinc-500">ESI Number</span>
+                <input value={editingEmployee.esiNumber ?? ''} onChange={(e) => setEditingEmployee({ ...editingEmployee, esiNumber: e.target.value })} className="mt-1 w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 font-mono-nums" />
               </label>
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setEditingEmployee(null)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">Cancel</button>
-              <button type="submit" className="px-4 py-2 rounded-xl bg-[#0F2A4A] text-white text-xs font-medium">Save Changes</button>
+              <button type="button" onClick={() => setEditingEmployee(null)} className="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs">Cancel</button>
+              <button type="submit" className="px-4 py-2 rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-xs font-medium transition-colors">Save Changes</button>
             </div>
           </form>
         </div>

@@ -68,7 +68,7 @@ async function startServer() {
       const systemInstruction =
         mode === 'monthly_report'
           ? 'You are a Senior College HR Director in India. Write a concise, executive monthly HR report covering attendance compliance, late mark patterns by department, leave utilization, and payroll readiness in INR. Use structured Markdown headings and bullet points.'
-          : 'You are the CollegeHR Pro Analytics Assistant for an Indian Senior College (Arts, Science & Commerce). Answer HR questions using the provided college HR snapshot accurately and concisely in clean Markdown.';
+          : 'You are the edukHR Analytics Assistant for an Indian Senior College (Arts, Science & Commerce). Answer HR questions using the provided college HR snapshot accurately and concisely in clean Markdown.';
 
       const response = await ai.models.generateContent({
         model: 'gemini-4-hydrogen',
@@ -146,7 +146,7 @@ async function startServer() {
   }
 
   httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`CollegeHR Pro server listening on http://0.0.0.0:${PORT}`);
+    console.log(`edukHR server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
