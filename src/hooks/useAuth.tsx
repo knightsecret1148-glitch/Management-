@@ -25,16 +25,44 @@ export interface ProvisionStaffLoginPayload {
 
 export type ProvisionMode = 'created' | 'created_confirm_email' | 'invited' | 'local';
 
+export type AuthPortalType = 'admin' | 'staff';
+
+const ADMIN_ROLES: UserRole[] = ['super_admin', 'hr_admin', 'hod'];
+const STAFF_ROLES: UserRole[] = ['teaching_staff', 'non_teaching_staff', 'hod'];
+
+function validatePortalRole(role: UserRole, portalType?: AuthPortalType): string | null {
+  if (!portalType) return null;
+  if (portalType === 'admin' && !ADMIN_ROLES.includes(role)) {
+    return 'This is a Staff account. Please switch to the Staff Sign In tab.';
+  }
+  if (portalType === 'staff' && !STAFF_ROLES.includes(role)) {
+    return 'This is an Admin account. Please switch to the Admin Sign In tab.';
+  }
+  return null;
+}
+
 interface AuthContextValue {
   user: UserProfile | null;
   loading: boolean;
   isSupabaseMode: boolean;
-  signInWithEmail: (email: string, password: string) => Promise<{ error?: string }>;
+  signInWithEmail: (
+    email: string,
+    password: string,
+    portalType?: AuthPortalType
+  ) => Promise<{ error?: string }>;
   sendPhoneOtp: (phone: string) => Promise<{ error?: string }>;
-  verifyPhoneOtp: (phone: string, token: string) => Promise<{ error?: string }>;
+  verifyPhoneOtp: (
+    phone: string,
+    token: string,
+    portalType?: AuthPortalType
+  ) => Promise<{ error?: string }>;
   provisionStaffLogin: (
     payload: ProvisionStaffLoginPayload
   ) => Promise<{ error?: string; mode?: ProvisionMode }>;
+  registerAdminAccount: (
+    emp: Employee,
+    password: string
+  ) => Promise<{ error?: string; message?: string }>;
   completeInitialAdminLogin: (emp: Employee, password: string) => Promise<void>;
   setLanguage: (lang: LanguageCode) => void;
   logout: () => Promise<void>;
@@ -188,13 +216,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const signInWithEmail = async (email: string, password: string): Promise<{ error?: string }> => {
+  const signInWithEmail = async (
+    email: string,
+    password: string,
+    portalType?: AuthPortalType
+  ): Promise<{ error?: string }> => {
     const cleanEmail = email.trim().toLowerCase();
     if (isSupabaseConfigured && supabase) {
       const { data, error } = await supabase.auth.signInWithPassword({ email: cleanEmail, password });
       if (error) return { error: error.message };
       if (data.user) {
         const resolved = await resolveSupabaseUserProfile(data.user);
+        const roleErr = validatePortalRole(resolved.role, portalType);
+        if (roleErr) {
+          await supabase.auth.signOut();
+          return { error: roleErr };
+        }
         setUser(resolved);
       }
       return {};
@@ -204,8 +241,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const matched = employees.find((e) => e.email.trim().toLowerCase() === cleanEmail);
     if (!matched) {
       return {
-        error: 'No staff account found for this email. Ask Principal / HR Admin to add you in Staff Directory first.',
+        error:
+          portalType === 'admin'
+            ? 'No admin account found for this email. Use Create New Admin to register an administrator.'
+            : 'No staff account found for this email. Ask Principal / HR Admin to add you in Staff Directory first.',
       };
+    }
+
+    const roleErr = validatePortalRole(matched.role, portalType);
+    if (roleErr) {
+      return { error: roleErr };
     }
 
     const storedCreds = readStaffCredentials();
@@ -241,7 +286,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   };
 
-  const verifyPhoneOtp = async (phone: string, token: string): Promise<{ error?: string }> => {
+  const verifyPhoneOtp = async (
+    phone: string,
+    token: string,
+    portalType?: AuthPortalType
+  ): Promise<{ error?: string }> => {
     const digits10 = normalizeTenDigitPhone(phone);
     const normalized = phone.startsWith('+') ? phone : `+91${digits10}`;
     if (isSupabaseConfigured && supabase) {
@@ -253,6 +302,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (error) return { error: error.message };
       if (data.user) {
         const resolved = await resolveSupabaseUserProfile(data.user);
+        const roleErr = validatePortalRole(resolved.role, portalType);
+        if (roleErr) {
+          await supabase.auth.signOut();
+          return { error: roleErr };
+        }
         setUser(resolved);
       }
       return {};
@@ -389,6 +443,92 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { mode: 'local' };
   };
 
+  const registerAdminAccount = async (
+    emp: Employee,
+    password: string
+  ): Promise<{ error?: string; message?: string }> => {
+    const cleanEmail = emp.email.trim().toLowerCase();
+
+    if (isSupabaseConfigured && supabase) {
+      const { data: signUpData, error: signUpErr } = await supabase.auth.signUp({
+        email: cleanEmail,
+        password,
+        options: {
+          data: {
+            full_name: emp.fullName.trim(),
+            role: emp.role,
+          },
+        },
+      });
+      if (signUpErr) return { error: signUpErr.message };
+      if (!signUpData.user) {
+        return { error: 'Unable to create administrator account.' };
+      }
+      if (Array.isArray(signUpData.user.identities) && signUpData.user.identities.length === 0) {
+        return { error: 'An account with this email already exists. Please use Admin Sign In.' };
+      }
+
+      const digits10 = normalizeTenDigitPhone(emp.phone);
+      const e164Phone = digits10.length === 10 ? `+91${digits10}` : null;
+
+      await supabase.from('profiles').upsert(
+        {
+          id: signUpData.user.id,
+          email: cleanEmail,
+          phone: e164Phone,
+          full_name: emp.fullName.trim(),
+          role: emp.role,
+        },
+        { onConflict: 'id' }
+      );
+
+      await supabase.from('employees').upsert(
+        {
+          profile_id: signUpData.user.id,
+          employee_code: emp.employeeCode,
+          full_name: emp.fullName.trim(),
+          email: cleanEmail,
+          phone: digits10 || emp.phone,
+          gender: emp.gender,
+          dob: emp.dob || '1980-01-01',
+          address: emp.address || '',
+          aadhaar_masked: emp.aadhaarMasked,
+          department_id: toUuidOrNull(emp.departmentId),
+          designation_id: toUuidOrNull(emp.designationId),
+          shift_id: toUuidOrNull(emp.shiftId),
+          category: emp.category,
+          joining_date: emp.joiningDate,
+          ugc_pay_scale: emp.ugcPayScale,
+          status: 'active',
+        },
+        { onConflict: 'email' }
+      );
+
+      if (signUpData.session) {
+        const resolved = await resolveSupabaseUserProfile(signUpData.user);
+        setUser(resolved);
+        return {};
+      }
+      return {
+        message: 'Admin account created. Confirm your email link, then sign in on the Admin Sign In tab.',
+      };
+    }
+
+    const existing = getLiveEmployees().some((e) => e.email.trim().toLowerCase() === cleanEmail);
+    if (existing) {
+      return { error: 'An account with this email already exists. Please use Admin Sign In.' };
+    }
+
+    const creds = readStaffCredentials();
+    creds[cleanEmail] = await hashStaffPassword(cleanEmail, password);
+    localStorage.setItem(STAFF_CREDS_KEY, JSON.stringify(creds));
+
+    const profile = employeeToProfile(emp);
+    setUser(profile);
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(profile));
+    return {};
+  };
+
   const completeInitialAdminLogin = async (emp: Employee, password: string) => {
     const cleanEmail = emp.email.trim().toLowerCase();
     const creds = readStaffCredentials();
@@ -429,6 +569,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         sendPhoneOtp,
         verifyPhoneOtp,
         provisionStaffLogin,
+        registerAdminAccount,
         completeInitialAdminLogin,
         setLanguage,
         logout,

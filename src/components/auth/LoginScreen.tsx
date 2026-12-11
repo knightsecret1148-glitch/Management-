@@ -1,15 +1,44 @@
 import React, { useState } from 'react';
-import { Building2, KeyRound, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import {
+  Building2,
+  KeyRound,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  UserCheck,
+  UserPlus,
+} from 'lucide-react';
 import { useHRStore } from '../../context/HRStoreContext';
 import { COLLEGE_LOGO_URL } from '../../data/seedData';
-import { useAuth } from '../../hooks/useAuth';
+import { AuthPortalType, useAuth } from '../../hooks/useAuth';
 import { CampusLocation, Employee } from '../../types/hr';
 
-export const LoginScreen: React.FC = () => {
-  const { signInWithEmail, sendPhoneOtp, verifyPhoneOtp, completeInitialAdminLogin, isSupabaseMode } = useAuth();
-  const { employees, settings, shifts, departments, designations, initializeInstitution } = useHRStore();
+type SignInMode = 'admin_login' | 'staff_login' | 'create_admin';
 
-  const needsInitialSetup = !isSupabaseMode && employees.length === 0;
+export const LoginScreen: React.FC = () => {
+  const {
+    signInWithEmail,
+    sendPhoneOtp,
+    verifyPhoneOtp,
+    registerAdminAccount,
+    completeInitialAdminLogin,
+    isSupabaseMode,
+  } = useAuth();
+  const {
+    employees,
+    settings,
+    shifts,
+    departments,
+    designations,
+    addEmployee,
+    initializeInstitution,
+  } = useHRStore();
+
+  const isFirstTimeInstitution = !isSupabaseMode && employees.length === 0;
+
+  // Top-level portal selector: Admin Sign In | Staff Sign In | Create New Admin
+  const [portalMode, setPortalMode] = useState<SignInMode>('admin_login');
 
   // Sign-in state
   const [authTab, setAuthTab] = useState<'email' | 'otp'>('email');
@@ -19,11 +48,13 @@ export const LoginScreen: React.FC = () => {
   const [otpCode, setOtpCode] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
-  // First-time institution setup state
+  // Create New Admin / First-time institution setup state
   const [collegeName, setCollegeName] = useState('');
   const [collegeAddress, setCollegeAddress] = useState('');
+  const [adminRole, setAdminRole] = useState<'super_admin' | 'hr_admin'>('super_admin');
   const [adminName, setAdminName] = useState('');
   const [adminEmail, setAdminEmail] = useState('');
   const [adminPhone, setAdminPhone] = useState('');
@@ -34,11 +65,21 @@ export const LoginScreen: React.FC = () => {
   const [campusRadius, setCampusRadius] = useState(150);
   const [locatingGps, setLocatingGps] = useState(false);
 
+  const activePortalType: AuthPortalType = portalMode === 'staff_login' ? 'staff' : 'admin';
+
+  const switchPortalMode = (next: SignInMode) => {
+    setPortalMode(next);
+    setError('');
+    setSuccessMsg('');
+    setOtpSent(false);
+  };
+
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccessMsg('');
     setBusy(true);
-    const res = await signInWithEmail(email, password);
+    const res = await signInWithEmail(email, password, activePortalType);
     if (res.error) setError(res.error);
     setBusy(false);
   };
@@ -46,6 +87,7 @@ export const LoginScreen: React.FC = () => {
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccessMsg('');
     setBusy(true);
     const res = await sendPhoneOtp(phone);
     if (res.error) setError(res.error);
@@ -56,8 +98,9 @@ export const LoginScreen: React.FC = () => {
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccessMsg('');
     setBusy(true);
-    const res = await verifyPhoneOtp(phone, otpCode);
+    const res = await verifyPhoneOtp(phone, otpCode, activePortalType);
     if (res.error) setError(res.error);
     setBusy(false);
   };
@@ -83,21 +126,31 @@ export const LoginScreen: React.FC = () => {
     );
   };
 
-  const handleInitialSetup = async (e: React.FormEvent) => {
+  const getNextAdminEmployeeCode = (): string => {
+    let idx = employees.length + 1;
+    const used = new Set(employees.map((e) => e.employeeCode.toUpperCase()));
+    while (used.has(`EMP-${String(idx).padStart(3, '0')}`)) {
+      idx += 1;
+    }
+    return `EMP-${String(idx).padStart(3, '0')}`;
+  };
+
+  const handleCreateAdmin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccessMsg('');
 
     const cleanCollege = collegeName.trim();
     const cleanName = adminName.trim();
     const cleanEmail = adminEmail.trim().toLowerCase();
     const cleanPhone = adminPhone.replace(/\D/g, '').slice(-10);
 
-    if (cleanCollege.length < 3) {
+    if (isFirstTimeInstitution && cleanCollege.length < 3) {
       setError('Please enter your college or institution name.');
       return;
     }
     if (cleanName.length < 2) {
-      setError('Please enter the Principal / Administrator full name.');
+      setError('Please enter the administrator full name.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
@@ -113,8 +166,13 @@ export const LoginScreen: React.FC = () => {
       return;
     }
 
+    if (employees.some((emp) => emp.email.trim().toLowerCase() === cleanEmail)) {
+      setError('An account with this email already exists. Please use Admin Sign In.');
+      return;
+    }
+
     let campus: CampusLocation | undefined;
-    if (campusLat.trim() !== '' && campusLng.trim() !== '') {
+    if (isFirstTimeInstitution && campusLat.trim() !== '' && campusLng.trim() !== '') {
       const lat = Number(campusLat);
       const lng = Number(campusLng);
       if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
@@ -134,15 +192,16 @@ export const LoginScreen: React.FC = () => {
     }
 
     setBusy(true);
+    const effectiveRole = isFirstTimeInstitution ? 'super_admin' : adminRole;
     const adminEmployee: Employee = {
       id: `emp-${Date.now()}`,
-      employeeCode: 'EMP-001',
+      employeeCode: getNextAdminEmployeeCode(),
       fullName: cleanName,
       gender: 'Male',
       dob: '',
       phone: cleanPhone,
       email: cleanEmail,
-      address: collegeAddress.trim(),
+      address: collegeAddress.trim() || settings.collegeAddress || '',
       aadhaarMasked: 'XXXX-XXXX-0000',
       panNumber: '',
       bankAccountNumber: '',
@@ -152,21 +211,36 @@ export const LoginScreen: React.FC = () => {
       designationId: designations[0]?.id ?? 'des-prin',
       departmentId: departments[0]?.id ?? 'dept-admin',
       shiftId: shifts[0]?.id ?? 'shift-gen',
-      category: 'teaching',
+      category: effectiveRole === 'super_admin' ? 'teaching' : 'non_teaching',
       joiningDate: new Date().toISOString().slice(0, 10),
-      ugcPayScale: 'UGC Pay Matrix Level 14',
+      ugcPayScale: effectiveRole === 'super_admin' ? 'UGC Pay Matrix Level 14' : 'Administrative Grade',
       status: 'active',
-      role: 'super_admin',
+      role: effectiveRole,
       documents: [],
     };
 
-    initializeInstitution({
-      collegeName: cleanCollege,
-      collegeAddress: collegeAddress.trim(),
-      adminEmployee,
-      campus,
-    });
-    await completeInitialAdminLogin(adminEmployee, adminPassword.trim());
+    if (isFirstTimeInstitution) {
+      initializeInstitution({
+        collegeName: cleanCollege,
+        collegeAddress: collegeAddress.trim(),
+        adminEmployee,
+        campus,
+      });
+      await completeInitialAdminLogin(adminEmployee, adminPassword.trim());
+    } else {
+      const res = await registerAdminAccount(adminEmployee, adminPassword.trim());
+      if (res.error) {
+        setError(res.error);
+        setBusy(false);
+        return;
+      }
+      addEmployee(adminEmployee, cleanName, effectiveRole);
+      if (res.message) {
+        setSuccessMsg(res.message);
+        setAdminPassword('');
+      }
+    }
+
     setBusy(false);
   };
 
@@ -207,67 +281,136 @@ export const LoginScreen: React.FC = () => {
               </span>
             </div>
             <p className="text-zinc-400">
-              {isSupabaseMode
-                ? 'Connected to your institutional Supabase backend.'
-                : needsInitialSetup
-                ? 'Complete initial institution setup to create your Principal account.'
-                : 'Sign in with your registered institutional credentials.'}
+              {portalMode === 'create_admin'
+                ? 'Set up a new Principal or HR Administrator login for your college.'
+                : portalMode === 'staff_login'
+                ? 'Teaching and Non-Teaching staff access attendance, leaves, and payslips.'
+                : 'Administrators sign in to manage staff, approvals, and payroll.'}
             </p>
           </div>
         </div>
 
-        {/* Auth Forms or First-Time Setup */}
+        {/* Auth Forms */}
         <div className="lg:col-span-7 p-6 sm:p-8">
-          {needsInitialSetup ? (
-            <form onSubmit={handleInitialSetup} className="space-y-4">
+          {/* Primary 3-Option Portal Selector */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl">
+            <button
+              type="button"
+              onClick={() => switchPortalMode('admin_login')}
+              className={`min-h-[40px] px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center justify-center gap-1.5 ${
+                portalMode === 'admin_login'
+                  ? 'bg-[#0A0A0C] text-[#F4F2F0] dark:bg-[#F4F2F0] dark:text-[#0A0A0C] shadow-xs'
+                  : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              Admin Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => switchPortalMode('staff_login')}
+              className={`min-h-[40px] px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center justify-center gap-1.5 ${
+                portalMode === 'staff_login'
+                  ? 'bg-[#0A0A0C] text-[#F4F2F0] dark:bg-[#F4F2F0] dark:text-[#0A0A0C] shadow-xs'
+                  : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'
+              }`}
+            >
+              <UserCheck className="w-3.5 h-3.5 shrink-0" />
+              Staff Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => switchPortalMode('create_admin')}
+              className={`min-h-[40px] px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap inline-flex items-center justify-center gap-1.5 ${
+                portalMode === 'create_admin'
+                  ? 'bg-[#0A0A0C] text-[#F4F2F0] dark:bg-[#F4F2F0] dark:text-[#0A0A0C] shadow-xs'
+                  : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'
+              }`}
+            >
+              <UserPlus className="w-3.5 h-3.5 shrink-0" />
+              Create New Admin
+            </button>
+          </div>
+
+          {error && (
+            <div className="mt-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 px-4 py-2.5 text-xs text-rose-700 dark:text-rose-300">
+              {error}
+            </div>
+          )}
+
+          {successMsg && (
+            <div className="mt-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-2.5 text-xs text-emerald-700 dark:text-emerald-300">
+              {successMsg}
+            </div>
+          )}
+
+          {portalMode === 'create_admin' ? (
+            <form onSubmit={handleCreateAdmin} className="mt-5 space-y-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-stone-200 uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-900 dark:text-stone-200">
                   <Building2 className="w-3.5 h-3.5" />
-                  First-Time Setup
+                  {isFirstTimeInstitution ? 'New Institution Setup' : 'New Administrator Registration'}
                 </div>
-                <h3 className="text-lg font-bold text-zinc-950 dark:text-white mt-1">
-                  Initialize College &amp; Principal Account
+                <h3 className="text-lg font-bold text-zinc-950 dark:text-white mt-0.5">
+                  {isFirstTimeInstitution
+                    ? 'Create College & Principal Admin Account'
+                    : 'Create New Admin Account'}
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  Configure your institution details and Super Admin login before onboarding staff.
+                  {isFirstTimeInstitution
+                    ? 'Enter your college details and create your Super Admin login to start onboarding staff.'
+                    : `Create a new Principal or HR Admin login${employees.length > 0 ? ` for ${settings.collegeName}` : ''}.`}
                 </p>
               </div>
 
-              {error && (
-                <div className="rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 px-4 py-2.5 text-xs text-rose-700 dark:text-rose-300">
-                  {error}
-                </div>
-              )}
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="sm:col-span-2">
-                  <label className="block font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                    College / Institution Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={collegeName}
-                    onChange={(e) => setCollegeName(e.target.value)}
-                    placeholder="e.g. Sahyadri Senior College of Arts, Science & Commerce"
-                    className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-stone-200"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                    College Address
-                  </label>
-                  <input
-                    type="text"
-                    value={collegeAddress}
-                    onChange={(e) => setCollegeAddress(e.target.value)}
-                    placeholder="City, District, State"
-                    className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-stone-200"
-                  />
-                </div>
+                {isFirstTimeInstitution ? (
+                  <>
+                    <div className="sm:col-span-2">
+                      <label className="block font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                        College / Institution Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={collegeName}
+                        onChange={(e) => setCollegeName(e.target.value)}
+                        placeholder="e.g. Sahyadri Senior College of Arts, Science & Commerce"
+                        className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-stone-200"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                        College Address
+                      </label>
+                      <input
+                        type="text"
+                        value={collegeAddress}
+                        onChange={(e) => setCollegeAddress(e.target.value)}
+                        placeholder="City, District, State"
+                        className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-stone-200"
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <div className="sm:col-span-2">
+                    <label className="block font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                      Admin Access Role *
+                    </label>
+                    <select
+                      value={adminRole}
+                      onChange={(e) => setAdminRole(e.target.value as 'super_admin' | 'hr_admin')}
+                      className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-stone-200"
+                    >
+                      <option value="super_admin">Principal / Super Admin (Full Control)</option>
+                      <option value="hr_admin">HR / Office Admin (Staff, Attendance &amp; Payroll)</option>
+                    </select>
+                  </div>
+                )}
+
                 <div>
                   <label className="block font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                    Principal Full Name *
+                    Administrator Full Name *
                   </label>
                   <input
                     type="text"
@@ -300,13 +443,13 @@ export const LoginScreen: React.FC = () => {
                     required
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
-                    placeholder="principal@college.edu.in"
+                    placeholder="admin@college.edu.in"
                     className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-stone-200"
                   />
                 </div>
                 <div>
                   <label className="block font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                    Administrator Password *
+                    Password *
                   </label>
                   <input
                     type="password"
@@ -320,58 +463,60 @@ export const LoginScreen: React.FC = () => {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#F6F5F3] dark:bg-zinc-900/60 p-3.5 space-y-2.5 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-zinc-900 dark:text-stone-100" />
-                    Main Campus Geo-Fence (Optional — can add later in Settings)
-                  </span>
-                  <button
-                    type="button"
-                    disabled={locatingGps}
-                    onClick={handleCaptureCampusGps}
-                    className="px-2.5 py-1 rounded-lg bg-[#0A0A0C] text-[#F4F2F0] dark:bg-[#F4F2F0] dark:text-[#0A0A0C] text-[11px] font-medium hover:opacity-90 disabled:opacity-60"
-                  >
-                    {locatingGps ? 'Locating...' : 'Use Current GPS'}
-                  </button>
+              {isFirstTimeInstitution && (
+                <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#F6F5F3] dark:bg-zinc-900/60 p-3.5 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-zinc-900 dark:text-stone-100" />
+                      Main Campus Geo-Fence (Optional — can add later in Settings)
+                    </span>
+                    <button
+                      type="button"
+                      disabled={locatingGps}
+                      onClick={handleCaptureCampusGps}
+                      className="px-2.5 py-1 rounded-lg bg-[#0A0A0C] text-[#F4F2F0] dark:bg-[#F4F2F0] dark:text-[#0A0A0C] text-[11px] font-medium hover:opacity-90 disabled:opacity-60 whitespace-nowrap"
+                    >
+                      {locatingGps ? 'Locating...' : 'Use Current GPS'}
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input
+                      type="text"
+                      value={campusName}
+                      onChange={(e) => setCampusName(e.target.value)}
+                      placeholder="Campus Name"
+                      className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5"
+                    />
+                    <input
+                      type="number"
+                      step="0.000001"
+                      value={campusLat}
+                      onChange={(e) => setCampusLat(e.target.value)}
+                      placeholder="Latitude"
+                      className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 font-mono-nums"
+                    />
+                    <input
+                      type="number"
+                      step="0.000001"
+                      value={campusLng}
+                      onChange={(e) => setCampusLng(e.target.value)}
+                      placeholder="Longitude"
+                      className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 font-mono-nums"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2 text-[11px] text-zinc-500">
+                    <span>Fence Radius (m):</span>
+                    <input
+                      type="number"
+                      min={25}
+                      max={5000}
+                      value={campusRadius}
+                      onChange={(e) => setCampusRadius(Number(e.target.value))}
+                      className="w-24 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1 font-mono-nums"
+                    />
+                  </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <input
-                    type="text"
-                    value={campusName}
-                    onChange={(e) => setCampusName(e.target.value)}
-                    placeholder="Campus Name"
-                    className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5"
-                  />
-                  <input
-                    type="number"
-                    step="0.000001"
-                    value={campusLat}
-                    onChange={(e) => setCampusLat(e.target.value)}
-                    placeholder="Latitude"
-                    className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 font-mono-nums"
-                  />
-                  <input
-                    type="number"
-                    step="0.000001"
-                    value={campusLng}
-                    onChange={(e) => setCampusLng(e.target.value)}
-                    placeholder="Longitude"
-                    className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2.5 py-1.5 font-mono-nums"
-                  />
-                </div>
-                <div className="flex items-center gap-2 text-[11px] text-zinc-500">
-                  <span>Fence Radius (m):</span>
-                  <input
-                    type="number"
-                    min={25}
-                    max={5000}
-                    value={campusRadius}
-                    onChange={(e) => setCampusRadius(Number(e.target.value))}
-                    className="w-24 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1 font-mono-nums"
-                  />
-                </div>
-              </div>
+              )}
 
               <button
                 type="submit"
@@ -379,41 +524,65 @@ export const LoginScreen: React.FC = () => {
                 className="w-full min-h-[44px] rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-sm font-medium transition-colors inline-flex items-center justify-center gap-2"
               >
                 <KeyRound className="w-4 h-4" />
-                {busy ? 'Initializing Workspace...' : 'Create Institution & Sign In'}
+                {busy
+                  ? 'Creating Admin Account...'
+                  : isFirstTimeInstitution
+                  ? 'Create Institution & Sign In'
+                  : 'Create Admin & Sign In'}
               </button>
             </form>
           ) : (
-            <>
-              <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl w-fit">
-                <button
-                  type="button"
-                  onClick={() => { setAuthTab('email'); setError(''); }}
-                  className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
-                    authTab === 'email'
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
-                      : 'text-zinc-600 dark:text-zinc-400'
-                  }`}
-                >
-                  <Mail className="w-3.5 h-3.5 inline mr-1.5" />
-                  Email &amp; Password
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setAuthTab('otp'); setError(''); }}
-                  className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
-                    authTab === 'otp'
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
-                      : 'text-zinc-600 dark:text-zinc-400'
-                  }`}
-                >
-                  <Phone className="w-3.5 h-3.5 inline mr-1.5" />
-                  Phone OTP
-                </button>
+            <div className="mt-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-lg font-bold text-zinc-950 dark:text-white">
+                    {portalMode === 'admin_login' ? 'Admin Sign In' : 'Staff Sign In'}
+                  </h3>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    {portalMode === 'admin_login'
+                      ? 'For Principal, HR Admin, and Head of Department accounts.'
+                      : 'For Teaching & Non-Teaching staff self-service access.'}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-900 rounded-lg">
+                  <button
+                    type="button"
+                    onClick={() => { setAuthTab('email'); setError(''); }}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                      authTab === 'email'
+                        ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                        : 'text-zinc-600 dark:text-zinc-400'
+                    }`}
+                  >
+                    <Mail className="w-3.5 h-3.5 inline mr-1" />
+                    Email
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setAuthTab('otp'); setError(''); }}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                      authTab === 'otp'
+                        ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                        : 'text-zinc-600 dark:text-zinc-400'
+                    }`}
+                  >
+                    <Phone className="w-3.5 h-3.5 inline mr-1" />
+                    OTP
+                  </button>
+                </div>
               </div>
 
-              {error && (
-                <div className="mt-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 px-4 py-2.5 text-xs text-rose-700 dark:text-rose-300">
-                  {error}
+              {isFirstTimeInstitution && (
+                <div className="mt-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#F6F5F3] dark:bg-zinc-900/60 px-4 py-3 text-xs text-zinc-700 dark:text-zinc-300 flex flex-wrap items-center justify-between gap-2">
+                  <span>No college accounts created yet. Set up your first Administrator to begin.</span>
+                  <button
+                    type="button"
+                    onClick={() => switchPortalMode('create_admin')}
+                    className="font-semibold text-zinc-950 dark:text-white underline underline-offset-2 whitespace-nowrap"
+                  >
+                    Create New Admin
+                  </button>
                 </div>
               )}
 
@@ -421,7 +590,7 @@ export const LoginScreen: React.FC = () => {
                 <form onSubmit={handleEmailLogin} className="mt-5 space-y-4">
                   <div>
                     <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-                      Institutional Email
+                      {portalMode === 'admin_login' ? 'Administrator Email' : 'Staff Email'}
                     </label>
                     <input
                       type="email"
@@ -429,7 +598,11 @@ export const LoginScreen: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-stone-200"
-                      placeholder="name@college.edu.in"
+                      placeholder={
+                        portalMode === 'admin_login'
+                          ? 'principal@college.edu.in'
+                          : 'faculty@college.edu.in'
+                      }
                     />
                   </div>
                   <div>
@@ -450,11 +623,28 @@ export const LoginScreen: React.FC = () => {
                     disabled={busy}
                     className="w-full min-h-[44px] rounded-xl bg-[#0A0A0C] hover:bg-zinc-800 text-[#F4F2F0] dark:bg-[#F4F2F0] dark:hover:bg-white dark:text-[#0A0A0C] text-sm font-medium transition-colors"
                   >
-                    {busy ? 'Signing in...' : 'Sign In to edukHR'}
+                    {busy
+                      ? 'Signing in...'
+                      : portalMode === 'admin_login'
+                      ? 'Sign In as Admin'
+                      : 'Sign In as Staff'}
                   </button>
-                  <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                    Staff members sign in with the email and password provisioned in Staff Directory.
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                    <span>
+                      {portalMode === 'admin_login'
+                        ? 'Need a new administrator account?'
+                        : 'Staff credentials are created by Principal / HR Admin in Staff Directory.'}
+                    </span>
+                    {portalMode === 'admin_login' && (
+                      <button
+                        type="button"
+                        onClick={() => switchPortalMode('create_admin')}
+                        className="font-semibold text-zinc-900 dark:text-stone-200 hover:underline"
+                      >
+                        Create New Admin
+                      </button>
+                    )}
+                  </div>
                 </form>
               ) : (
                 <form onSubmit={otpSent ? handleVerifyOtp : handleSendOtp} className="mt-5 space-y-4">
@@ -501,7 +691,7 @@ export const LoginScreen: React.FC = () => {
                   </button>
                 </form>
               )}
-            </>
+            </div>
           )}
         </div>
       </div>
